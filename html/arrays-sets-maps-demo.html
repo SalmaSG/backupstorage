@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Arrays, Sets, and Maps Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; }
+        h2 { color: #2c3e50; }
+        pre { background: #f4f4f4; padding: 1em; border-radius: 5px; }
+        .output { color: #2980b9; margin-bottom: 1em; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Arrays, Sets, and Maps</h1>
+
+    <h2>Arrays</h2>
+    <div class="output" id="array-output"></div>
+    <pre>
+// Array example
+const fruits = ['apple', 'banana', 'orange'];
+fruits.push('mango');
+fruits.splice(1, 1, 'kiwi'); // Replace banana with kiwi
+fruits.forEach(fruit => console.log(fruit));
+    </pre>
+
+    <h2>Sets</h2>
+    <div class="output" id="set-output"></div>
+    <pre>
+// Set example
+const numbers = new Set([1, 2, 3, 2, 1]);
+numbers.add(4);
+numbers.delete(2);
+for (const num of numbers) {
+    console.log(num);
+}
+    </pre>
+
+    <h2>Maps</h2>
+    <div class="output" id="map-output"></div>
+    <pre>
+// Map example
+const capitals = new Map();
+capitals.set('France', 'Paris');
+capitals.set('Japan', 'Tokyo');
+capitals.set('India', 'New Delhi');
+for (const [country, city] of capitals) {
+    console.log(`${country}: ${city}`);
+}
+    </pre>
+
+    <script>
+        // Arrays
+        const fruits = ['apple', 'banana', 'orange'];
+        fruits.push('mango');
+        fruits.splice(1, 1, 'kiwi'); // Replace banana with kiwi
+        let arrayResult = 'Fruits: ' + fruits.join(', ');
+        document.getElementById('array-output').textContent = arrayResult;
+
+        // Sets
+        const numbers = new Set([1, 2, 3, 2, 1]);
+        numbers.add(4);
+        numbers.delete(2);
+        let setResult = 'Numbers: ' + Array.from(numbers).join(', ');
+        document.getElementById('set-output').textContent = setResult;
+
+        // Maps
+        const capitals = new Map();
+        capitals.set('France', 'Paris');
+        capitals.set('Japan', 'Tokyo');
+        capitals.set('India', 'New Delhi');
+        let mapResult = '';
+        capitals.forEach((city, country) => {
+            mapResult += `${country}: ${city}\n`;
+        });
+        document.getElementById('map-output').textContent = mapResult;
+    </script>
+</body>
+</html>

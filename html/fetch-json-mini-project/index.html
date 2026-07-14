@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Course Finder - Fetch JSON Mini Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Student Course Finder</h1>
+    <p>A mini project that uses <code>fetch()</code> to read data from a local JSON file.</p>
+  </header>
+
+  <main class="app-shell">
+    <section class="toolbar" aria-label="Course controls">
+      <div>
+        <label for="searchInput">Search course</label>
+        <input id="searchInput" type="search" placeholder="Search by title or teacher" />
+      </div>
+
+      <div>
+        <label for="levelFilter">Filter by level</label>
+        <select id="levelFilter">
+          <option value="all">All levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </div>
+
+      <button id="reloadBtn">Reload JSON</button>
+    </section>
+
+    <section class="summary" aria-live="polite">
+      <span id="statusText">Click "Reload JSON" to load courses.</span>
+    </section>
+
+    <section>
+      <h2>Available Courses</h2>
+      <div id="courseList" class="course-list"></div>
+    </section>
+
+    <section class="lesson-box">
+      <h2>How This Project Works</h2>
+      <pre><code>const response = await fetch('courses.json');
+const courses = await response.json();</code></pre>
+      <p>
+        The browser reads <code>courses.json</code>, converts the JSON text into JavaScript objects,
+        and then JavaScript creates course cards dynamically.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

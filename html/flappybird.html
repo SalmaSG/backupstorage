@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird Game</title>
+    <link rel="stylesheet" href="flappybird.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>🐦 Flappy Bird</h1>
+        
+        <div class="game-info">
+            <div class="score-display">Score: <span id="score">0</span></div>
+            <div class="high-score-display">High Score: <span id="highScore">0</span></div>
+        </div>
+
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+        <!-- Start Screen -->
+        <div id="startScreen" class="overlay">
+            <div class="screen-content">
+                <h2>🐦 Flappy Bird</h2>
+                <div class="instructions">
+                    <p>Click or Press <strong>SPACE</strong> to make the bird fly!</p>
+                    <p>Avoid the pipes and don't hit the ground!</p>
+                    <p>Each pipe you pass = 1 point</p>
+                </div>
+                <button id="playBtn" class="btn btn-play">Play Game</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="overlay">
+            <div class="screen-content">
+                <h2>💔 Game Over!</h2>
+                <div class="game-over-stats">
+                    <p>Your Score: <span id="finalScore">0</span></p>
+                    <p>High Score: <span id="finalHighScore">0</span></p>
+                </div>
+                <button id="restartBtn" class="btn btn-restart">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="flappybird.js"></script>
+</body>
+</html>

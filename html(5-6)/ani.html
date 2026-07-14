@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Motors Showroom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#top" aria-label="Velocity Motors home">
+            <span class="brand-mark">V</span>
+            <span>Velocity Motors</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="#collection">Collection</a>
+            <a href="#experience">Experience</a>
+            <a href="#booking">Booking</a>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow">Premium car showroom</p>
+                <h1 id="hero-title">Find your next drive in motion.</h1>
+                <p class="hero-text">Explore luxury sedans, electric SUVs, and performance coupes with smooth animated previews, quick specs, and test-drive booking.</p>
+                <div class="hero-actions">
+                    <a class="button primary" href="#collection">View cars</a>
+                    <a class="button secondary" href="#booking">Book test drive</a>
+                </div>
+            </div>
+
+            <div class="showcase" aria-label="Animated featured car display">
+                <div class="light-beam beam-one"></div>
+                <div class="light-beam beam-two"></div>
+                <div class="hero-car">
+                    <div class="car-top"></div>
+                    <div class="glass glass-left"></div>
+                    <div class="glass glass-right"></div>
+                    <div class="head-light"></div>
+                    <div class="tail-light"></div>
+                    <div class="wheel wheel-back"><span></span></div>
+                    <div class="wheel wheel-front"><span></span></div>
+                </div>
+                <div class="moving-floor"></div>
+            </div>
+        </section>
+
+        <section class="stats" aria-label="Showroom highlights">
+            <div>
+                <strong>42</strong>
+                <span>Ready cars</span>
+            </div>
+            <div>
+                <strong>08</strong>
+                <span>EV options</span>
+            </div>
+            <div>
+                <strong>24h</strong>
+                <span>Booking support</span>
+            </div>
+        </section>
+
+        <section class="section" id="collection" aria-labelledby="collection-title">
+            <div class="section-heading">
+                <p class="eyebrow">Featured collection</p>
+                <h2 id="collection-title">Choose a car that matches your road.</h2>
+            </div>
+
+            <div class="filter-bar" aria-label="Car category filters">
+                <button class="filter active" type="button">All</button>
+                <button class="filter" type="button">Electric</button>
+                <button class="filter" type="button">SUV</button>
+                <button class="filter" type="button">Sport</button>
+            </div>
+
+            <div class="car-grid">
+                <article class="car-card sedan">
+                    <div class="car-art" aria-hidden="true"><span></span></div>
+                    <div class="card-content">
+                        <p class="tag">Luxury sedan</p>
+                        <h3>Aurora S-Class</h3>
+                        <p>Quiet cabin, adaptive cruise, panoramic roof, and premium leather finish.</p>
+                        <div class="specs">
+                            <span>620 km</span>
+                            <span>7.1 sec</span>
+                            <span>Petrol</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="car-card electric">
+                    <div class="car-art" aria-hidden="true"><span></span></div>
+                    <div class="card-content">
+                        <p class="tag">Electric SUV</p>
+                        <h3>VoltEdge X</h3>
+                        <p>Instant torque, fast charging, smart cockpit, and city-ready ground clearance.</p>
+                        <div class="specs">
+                            <span>510 km</span>
+                            <span>4.8 sec</span>
+                            <span>EV</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="car-card coupe">
+                    <div class="car-art" aria-hidden="true"><span></span></div>
+                    <div class="card-content">
+                        <p class="tag">Sport coupe</p>
+                        <h3>Raptor GT</h3>
+                        <p>Low stance, track mode, active exhaust, and driver-focused controls.</p>
+                        <div class="specs">
+                            <span>320 hp</span>
+                            <span>3.9 sec</span>
+                            <span>Sport</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="experience" id="experience" aria-labelledby="experience-title">
+            <div>
+                <p class="eyebrow">Showroom experience</p>
+                <h2 id="experience-title">Designed for quick comparison and confident buying.</h2>
+            </div>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <span>01</span>
+                    <p>Animated model previews make every car feel interactive before you visit.</p>
+                </div>
+                <div class="feature-item">
+                    <span>02</span>
+                    <p>Clear specs and category filters help customers compare faster.</p>
+                </div>
+                <div class="feature-item">
+                    <span>03</span>
+                    <p>Booking panel keeps test-drive details visible without leaving the page.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="booking" id="booking" aria-labelledby="booking-title">
+            <div>
+                <p class="eyebrow">Test drive</p>
+                <h2 id="booking-title">Reserve a showroom slot.</h2>
+                <p>Pick a preferred model and our showroom team will confirm the visit window.</p>
+            </div>
+            <form class="booking-form">
+                <label>
+                    Name
+                    <input type="text" placeholder="Your name">
+                </label>
+                <label>
+                    Model
+                    <select>
+                        <option>Aurora S-Class</option>
+                        <option>VoltEdge X</option>
+                        <option>Raptor GT</option>
+                    </select>
+                </label>
+                <label>
+                    Date
+                    <input type="date">
+                </label>
+                <button class="button primary" type="submit">Request slot</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

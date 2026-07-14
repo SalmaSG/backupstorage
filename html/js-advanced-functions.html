@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Advanced Functions</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        .example {
+            background-color: #fff;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .output {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+            margin-top: 10px;
+        }
+        code {
+            background-color: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', monospace;
+        }
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .topic {
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Advanced Functions</h1>
+    
+    <div class="topic">
+        <h2>1. Higher-Order Functions</h2>
+        <p>A higher-order function is a function that takes another function as an argument or returns a function.</p>
+        
+        <div class="example">
+            <h3>Function as Argument</h3>
+            <pre>
+// Higher-order function that takes a callback
+function greetUser(name, formatter) {
+    return formatter(name);
+}
+
+function upperCaseFormatter(str) {
+    return "Hello, " + str.toUpperCase() + "!";
+}
+
+function titleFormatter(str) {
+    return "Hello, Dr. " + str + "!";
+}
+
+console.log(greetUser("John", upperCaseFormatter));
+console.log(greetUser("Jane", titleFormatter));
+            </pre>
+            <div class="output" id="output1"></div>
+        </div>
+    </div>
+
+    <div class="topic">
+        <h2>2. Closures</h2>
+        <p>A closure is a function that has access to variables from its outer scope even after the outer function has returned.</p>
+        
+        <div class="example">
+            <h3>Closure Example</h3>
+            <pre>
+function createCounter() {
+    let count = 0;
+    return function() {
+        count++;
+        return count;
+    };
+}
+
+const counter = createCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2
+console.log(counter()); // 3
+            </pre>
+            <div class="output" id="output2"></div>
+        </div>
+        
+        <div class="example">
+            <h3>Private Variables with Closures</h3>
+            <pre>
+function createBankAccount(initialBalance) {
+    let balance = initialBalance;
+    
+    return {
+        deposit: function(amount) {
+            balance += amount;
+            return `Deposited: $${amount}. Balance: $${balance}`;
+        },
+        withdraw: function(amount) {
+            if (amount > balance) {
+                return "Insufficient funds";
+            }
+            balance -= amount;
+            return `Withdrew: $${amount}. Balance: $${balance}`;
+        },
+        getBalance: function() {
+            return balance;
+        }
+    };
+}
+
+const account = createBankAccount(1000);
+            </pre>
+            <div class="output" id="output3"></div>
+        </div>
+    </div>
+
+    <div class="topic">
+        <h2>3. Currying</h2>
+        <p>Currying is a technique of transforming a function with multiple arguments into a sequence of functions each taking a single argument.</p>
+        
+        <div class="example">
+            <pre>
+// Non-curried function
+function add(a, b, c) {
+    return a + b + c;
+}
+
+// Curried version
+function curriedAdd(a) {
+    return function(b) {
+        return function(c) {
+            return a + b + c;
+        };
+    };
+}
+
+console.log(curriedAdd(1)(2)(3)); // 6
+
+// Currying helper
+function curry(fn) {
+    return function curried(...args) {
+        if (args.length >= fn.length) {
+            return fn.apply(this, args);
+        }
+        return function(...args2) {
+            return curried.apply(this, args.concat(args2));
+        };
+    };
+}
+
+const addThree = curry((a, b, c) => a + b + c);
+console.log(addThree(1)(2)(3)); // 6
+            </pre>
+            <div class="output" id="output4"></div>
+        </div>
+    </div>
+
+    <div class="topic">
+        <h2>4. Function Composition</h2>
+        <p>Function composition is combining simple functions to build more complex ones.</p>
+        
+        <div class="example">
+            <pre>
+// Simple functions
+const addFive = x => x + 5;
+const double = x => x * 2;
+const subtractThree = x => x - 3;
+
+// Compose functions (right to left)
+const compose = (...fns) => x => 
+    fns.reduceRight((acc, fn) => fn(acc), x);
+
+const addFiveDoubleSubtract = compose(
+    subtractThree,
+    double,
+    addFive
+);
+
+console.log(addFiveDoubleSubtract(10)); // ((10 + 5) * 2) - 3 = 27
+
+// Pipe functions (left to right)
+const pipe = (...fns) => x => 
+    fns.reduce((acc, fn) => fn(acc), x);
+
+const addFiveDoubleSubtractPipe = pipe(
+    addFive,
+    double,
+    subtractThree
+);
+
+console.log(addFiveDoubleSubtractPipe(10)); // ((10 + 5) * 2) - 3 = 27
+            </pre>
+            <div class="output" id="output5"></div>
+        </div>
+    </div>
+
+    <div class="topic">
+        <h2>5. IIFE (Immediately Invoked Function Expression)</h2>
+        <p>An IIFE is a function that runs immediately after it's defined.</p>
+        
+        <div class="example">
+            <pre>
+// Basic IIFE
+(function() {
+    console.log("IIFE executed immediately!");
+})();
+
+// With parameters
+(function(name) {
+    console.log("Hello, " + name + "!");
+})("World");
+
+// Arrow function IIFE
+((msg) => console.log(msg))("Arrow IIFE!");
+            </pre>
+            <div class="output" id="output6"></div>
+        </div>
+    </div>
+
+    <div class="topic">
+        <h2>6. Call, Apply, and Bind</h2>
+        <p>These methods allow you to control the <code>this</code> context of a function.</p>
+        
+        <div class="example">
+            <h3>call() - Invoke with individual arguments</h3>
+            <pre>
+const person = {
+    name: "John",
+    age: 30
+};
+
+function introduce(greeting, punctuation) {
+    console.log(greeting + ", I'm " + this.name + 
+               " and I'm " + this.age + " years old" + punctuation);
+}
+
+introduce.call(person, "Hello", "!");
+            </pre>
+            <div class="output" id="output7"></div>
+        </div>
+        
+        <div class="example">
+            <h3>apply() - Invoke with array of arguments</h3>
+            <pre>
+const numbers = [5, 10, 15, 20, 25];
+
+function findMax() {
+    return Math.max.apply(null, numbers);
+}
+
+console.log("Max:", findMax());
+
+// Using spread operator (modern approach)
+console.log("Max with spread:", Math.max(...numbers));
+            </pre>
+            <div class="output" id="output8"></div>
+        </div>
+        
+        <div class="example">
+            <h3>bind() - Create a new function with bound context</h3>
+            <pre>
+const module = {
+    value: 42,
+    getValue: function() {
+        return this.value;
+    }
+};
+
+const getValue = module.getValue.bind(module);
+console.log(getValue()); // 42
+
+// Partial application with bind
+function multiply(a, b) {
+    return a * b;
+}
+
+const double = multiply.bind(null, 2);
+console.log(double(5)); // 10
+
+const triple = multiply.bind(null, 3);
+console.log(triple(5)); // 15
+            </pre>
+            <div class="output" id="output9"></div>
+        </div>
+    </div>
+
+    <div class="topic">
+        <h2>7. Default Parameters & Rest/Spread</h2>
+        
+        <div class="example">
+            <h3>Default Parameters</h3>
+            <pre>
+function greet(name = "Guest", greeting = "Hello") {
+    return `${greeting}, ${name}!`;
+}
+
+console.log(greet()); // Hello, Guest!
+console.log(greet("John")); // Hello, John!
+console.log(greet("Jane", "Hi")); // Hi, Jane!
+
+// Default with expressions
+function createUser(name, role = "user", permissions = []) {
+    return { name, role, permissions };
+}
+            </pre>
+            <div class="output" id="output10"></div>
+        </div>
+        
+        <div class="example">
+            <h3>Rest Parameters</h3>
+            <pre>
+function sum(...numbers) {
+    return numbers.reduce((total, n) => total + n, 0);
+}
+
+console.log(sum(1, 2)); // 3
+console.log(sum(1, 2, 3, 4, 5)); // 15
+
+function average(...numbers) {
+    if (numbers.length === 0) return 0;
+    return sum(...numbers) / numbers.length;
+}
+
+console.log(average(10, 20, 30)); // 20
+            </pre>
+            <div class="output" id="output11"></div>
+        </div>
+        
+        <div class="example">
+            <h3>Spread Operator</h3>
+            <pre>
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+
+// Combine arrays
+const combined = [...arr1, ...arr2];
+console.log(combined); // [1, 2, 3, 4, 5, 6]
+
+// Copy array
+const copy = [...arr1];
+console.log(copy); // [1, 2, 3]
+
+// With objects
+const obj1 = { a: 1, b: 2 };
+const obj2 = { ...obj1, c: 3 };
+console.log(obj2); // { a: 1, b: 2, c: 3 }
+            </pre>
+            <div class="output" id="output12"></div>
+        </div>
+    </div>
+
+    <div class="topic">
+        <h2>8. Generators</h2>
+        <p>Generators are functions that can be paused and resumed, producing a sequence of values.</p>
+        
+        <div class="example">
+            <pre>
+function* numberGenerator() {
+    yield 1;
+    yield 2;
+    yield 3;
+}
+
+const gen = numberGenerator();
+console.log(gen.next().value); // 1
+console.log(gen.next().value); // 2
+console.log(gen.next().value); // 3
+console.log(gen.next().done);  // true
+
+// Fibonacci generator
+function* fibonacci() {
+    let a = 0, b = 1;
+    while (true) {
+        yield a;
+        [a, b] = [b, a + b];
+    }
+}
+
+const fib = fibonacci();
+console.log(fib.next().value); // 0
+console.log(fib.next().value); // 1
+console.log(fib.next().value); // 1
+console.log(fib.next().value); // 2
+console.log(fib.next().value); // 3
+            </pre>
+            <div class="output" id="output13"></div>
+        </div>
+    </div>
+
+    <div class="topic">
+        <h2>9. Memoization</h2>
+        <p>Memoization is an optimization technique to cache function results.</p>
+        
+        <div class="example">
+            <pre>
+function memoize(fn) {
+    const cache = {};
+    return function(...args) {
+        const key = JSON.stringify(args);
+        if (cache[key]) {
+            console.log("Cache hit for:", args);
+            return cache[key];
+        }
+        console.log("Cache miss for:", args);
+        const result = fn.apply(this, args);
+        cache[key] = result;
+        return result;
+    };
+}
+
+// Expensive calculation
+function fibonacci(n) {
+    if (n <= 1) return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+const memoizedFib = memoize(fibonacci);
+console.log(memoizedFib(10));
+console.log(memoizedFib(10)); // Uses cache
+            </pre>
+            <div class="output" id="output14"></div>
+        </div>
+    </div>
+
+    <div class="topic">
+        <h2>10. Debounce and Throttle</h2>
+        <p>Techniques for controlling function execution rate.</p>
+        
+        <div class="example">
+            <h3>Debounce</h3>
+            <pre>
+function debounce(fn, delay) {
+    let timeoutId;
+    return function(...args) {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => {
+            fn.apply(this, args);
+        }, delay);
+    };
+}
+
+// Usage
+const debouncedSearch = debounce((query) => {
+    console.log("Searching for:", query);
+}, 300);
+
+// Simulating rapid calls
+debouncedSearch("a");
+debouncedSearch("ab");
+debouncedSearch("abc");
+debouncedSearch("abcd");
+            </pre>
+            <div class="output" id="output15"></div>
+        </div>
+        
+        <div class="example">
+            <h3>Throttle</h3>
+            <pre>
+function throttle(fn, limit) {
+    let inThrottle;
+    return function(...args) {
+        if (!inThrottle) {
+            fn.apply(this, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
+}
+
+// Usage
+const throttledLog = throttle((msg) => {
+    console.log(msg);
+}, 1000);
+
+// Simulating rapid calls
+throttledLog("Call 1");
+throttledLog("Call 2");
+throttledLog("Call 3");
+            </pre>
+            <div class="output" id="output16"></div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Higher-Order Functions
+        function greetUser(name, formatter) {
+            return formatter(name);
+        }
+        function upperCaseFormatter(str) {
+            return "Hello, " + str.toUpperCase() + "!";
+        }
+        function titleFormatter(str) {
+            return "Hello, Dr. " + str + "!";
+        }
+        document.getElementById('output1').textContent = 
+            greetUser("John", upperCaseFormatter) + "\n" + 
+            greetUser("Jane", titleFormatter);
+
+        // 2. Closures
+        function createCounter() {
+            let count = 0;
+            return function() {
+                count++;
+                return count;
+            };
+        }
+        const counter = createCounter();
+        document.getElementById('output2').textContent = 
+            counter() + "\n" + counter() + "\n" + counter();
+
+        function createBankAccount(initialBalance) {
+            let balance = initialBalance;
+            return {
+                deposit: function(amount) {
+                    balance += amount;
+                    return `Deposited: $${amount}. Balance: $${balance}`;
+                },
+                withdraw: function(amount) {
+                    if (amount > balance) {
+                        return "Insufficient funds";
+                    }
+                    balance -= amount;
+                    return `Withdrew: $${amount}. Balance: $${balance}`;
+                },
+                getBalance: function() {
+                    return balance;
+                }
+            };
+        }
+        const account = createBankAccount(1000);
+        document.getElementById('output3').textContent = 
+            account.deposit(500) + "\n" + 
+            account.withdraw(200) + "\n" + 
+            "Final Balance: $" + account.getBalance();
+
+        // 3. Currying
+        function curriedAdd(a) {
+            return function(b) {
+                return function(c) {
+                    return a + b + c;
+                };
+            };
+        }
+        document.getElementById('output4').textContent = curriedAdd(1)(2)(3);
+
+        // 4. Function Composition
+        const addFive = x => x + 5;
+        const double = x => x * 2;
+        const subtractThree = x => x - 3;
+        const compose = (...fns) => x => fns.reduceRight((acc, fn) => fn(acc), x);
+        const addFiveDoubleSubtract = compose(subtractThree, double, addFive);
+        document.getElementById('output5').textContent = addFiveDoubleSubtract(10);
+
+        // 5. IIFE
+        (function() {
+            document.getElementById('output6').textContent = "IIFE executed immediately!";
+        })();
+
+        // 6. Call, Apply, Bind
+        const person = { name: "John", age: 30 };
+        function introduce(greeting, punctuation) {
+            return greeting + ", I'm " + this.name + " and I'm " + this.age + " years old" + punctuation;
+        }
+        document.getElementById('output7').textContent = introduce.call(person, "Hello", "!");
+
+        const numbers = [5, 10, 15, 20, 25];
+        document.getElementById('output8').textContent = "Max: " + Math.max.apply(null, numbers);
+
+        const module = { value: 42, getValue: function() { return this.value; } };
+        const getValue = module.getValue.bind(module);
+        document.getElementById('output9').textContent = getValue();
+
+        // 7. Default Parameters & Rest/Spread
+        function greet(name = "Guest", greeting = "Hello") {
+            return `${greeting}, ${name}!`;
+        }
+        document.getElementById('output10').textContent = greet() + "\n" + greet("John") + "\n" + greet("Jane", "Hi");
+
+        function sum(...numbers) {
+            return numbers.reduce((total, n) => total + n, 0);
+        }
+        document.getElementById('output11').textContent = sum(1, 2) + "\n" + sum(1, 2, 3, 4, 5);
+
+        const arr1 = [1, 2, 3];
+        const arr2 = [4, 5, 6];
+        const combined = [...arr1, ...arr2];
+        document.getElementById('output12').textContent = JSON.stringify(combined);
+
+        // 8. Generators
+        function* numberGenerator() {
+            yield 1;
+            yield 2;
+            yield 3;
+        }
+        const gen = numberGenerator();
+        document.getElementById('output13').textContent = 
+            gen.next().value + ", " + gen.next().value + ", " + gen.next().value;
+
+        // 9. Memoization
+        function memoize(fn) {
+            const cache = {};
+            return function(...args) {
+                const key = JSON.stringify(args);
+                if (cache[key]) {
+                    return cache[key];
+                }
+                const result = fn.apply(this, args);
+                cache[key] = result;
+                return result;
+            };
+        }
+        function fib(n) {
+            if (n <= 1) return n;
+            return fib(n - 1) + fib(n - 2);
+        }
+        const memoizedFib = memoize(fib);
+        document.getElementById('output14').textContent = "Fibonacci(10): " + memoizedFib(10);
+
+        // 10. Debounce and Throttle
+        function debounce(fn, delay) {
+            let timeoutId;
+            return function(...args) {
+                clearTimeout(timeoutId);
+                timeoutId = setTimeout(() => fn.apply(this, args), delay);
+            };
+        }
+        const debouncedLog = debounce((msg) => {
+            document.getElementById('output15').textContent = "Debounced: " + msg;
+        }, 100);
+        debouncedLog("a");
+        debouncedLog("ab");
+        debouncedLog("abc");
+
+        function throttle(fn, limit) {
+            let inThrottle;
+            return function(...args) {
+                if (!inThrottle) {
+                    fn.apply(this, args);
+                    inThrottle = true;
+                    setTimeout(() => inThrottle = false, limit);
+                }
+            };
+        }
+        let throttleCount = 0;
+        const throttledLog = throttle((msg) => {
+            throttleCount++;
+            document.getElementById('output16').textContent = "Throttled call #" + throttleCount;
+        }, 500);
+        throttledLog("Call 1");
+        throttledLog("Call 2");
+        throttledLog("Call 3");
+    </script>
+</body>
+</html>

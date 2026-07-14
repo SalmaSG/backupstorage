@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Selectors Demo</title>
+
+    <style>
+        /* 1. Universal Selector */
+        * {
+            font-family: Arial, sans-serif;
+            font-size:30px;
+        }
+
+        /* 2. Element Selector */
+        h1 {
+            color: darkblue;
+        }
+
+        /* 3. Class Selector */
+        .highlight {
+            background-color: yellow;
+        }
+
+        /* 4. ID Selector */
+        #main-box {
+            border: 2px solid green;
+            padding: 10px;
+        }
+
+        /* 5. Group Selector */
+        h2, p {
+            color: brown;
+            background-color: lightgray;
+        }
+
+        /* 6. Descendant Selector */
+        div p {
+            color: purple;
+        }
+
+        /* 7. Child Selector */
+        ul > li {
+            color: blue;
+        }
+
+        /* 8. Attribute Selector */
+        input[type="text"] {
+            border: 2px solid red;
+        }
+
+        /* 9. Pseudo-class Selector */
+        a:hover {
+            color: red;
+        }
+
+        /* 10. Pseudo-element Selector */
+        p::first-letter {
+            font-size: 20px;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS Selectors Demo</h1>
+
+    <div id="main-box">
+        <h2>Welcome</h2>
+        <p>This is a paragraph inside div.</p>
+    </div>
+
+    <p class="highlight">This paragraph has a class selector.</p>
+
+    <ul>
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+
+    <input type="text" placeholder="Enter Name">
+
+    <input type="text" placeholder="Enter Name">
+    <input type="text" placeholder="Enter Name">
+    <br><br>
+
+    <a href="#">Hover over me</a>
+
+</body>
+</html>

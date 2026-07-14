@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "title": "JavaScript Basics",
+    "teacher": "Ms. Kavya",
+    "level": "Beginner",
+    "duration": "4 weeks",
+    "students": 42,
+    "rating": 4.7,
+    "description": "Learn variables, functions, arrays, objects, and basic DOM interaction."
+  },
+  {
+    "id": 2,
+    "title": "DOM and Events",
+    "teacher": "Mr. Arjun",
+    "level": "Beginner",
+    "duration": "3 weeks",
+    "students": 36,
+    "rating": 4.6,
+    "description": "Build interactive pages using selectors, event listeners, forms, and buttons."
+  },
+  {
+    "id": 3,
+    "title": "Fetch API Project",
+    "teacher": "Ms. Meera",
+    "level": "Intermediate",
+    "duration": "2 weeks",
+    "students": 28,
+    "rating": 4.8,
+    "description": "Use fetch, promises, async await, JSON files, loading states, and error handling."
+  },
+  {
+    "id": 4,
+    "title": "Advanced JavaScript",
+    "teacher": "Mr. Rohit",
+    "level": "Advanced",
+    "duration": "5 weeks",
+    "students": 19,
+    "rating": 4.5,
+    "description": "Study closures, prototypes, classes, modules, proxies, and performance concepts."
+  },
+  {
+    "id": 5,
+    "title": "Web APIs Workshop",
+    "teacher": "Ms. Sana",
+    "level": "Intermediate",
+    "duration": "3 weeks",
+    "students": 31,
+    "rating": 4.9,
+    "description": "Explore browser APIs including storage, history, geolocation, validation, and workers."
+  }
+]

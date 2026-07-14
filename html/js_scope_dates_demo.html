@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Scope and Dates Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        .demo { background-color: #f9f9f9; padding: 15px; border-left: 5px solid #007acc; margin-bottom: 20px; }
+        code { background-color: #e8e8e8; padding: 2px 4px; border-radius: 3px; }
+        pre { background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto; }
+        .output { background-color: #e0f7e0; padding: 10px; border-radius: 5px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Scope and Dates Demo</h1>
+
+    <div class="demo">
+        <h2>Variable Scope</h2>
+        <p>Demonstrates var, let, and const scope differences.</p>
+        <pre><code>// Global scope
+var globalVar = "I'm global with var";
+let globalLet = "I'm global with let";
+const globalConst = "I'm global with const";
+
+function scopeDemo() {
+    // Function scope
+    var funcVar = "I'm function-scoped var";
+    let funcLet = "I'm block-scoped let";
+    const funcConst = "I'm block-scoped const";
+
+    if (true) {
+        var blockVar = "I'm var, hoisted to function";
+        let blockLet = "I'm let, block-scoped";
+        const blockConst = "I'm const, block-scoped";
+        console.log("Inside block:", blockVar, blockLet, blockConst);
+    }
+
+    console.log("Inside function:", funcVar, funcLet, funcConst);
+    // console.log(blockLet); // ReferenceError: blockLet is not defined
+}
+
+scopeDemo();
+console.log("Global:", globalVar, globalLet, globalConst);</code></pre>
+        <div class="output" id="scopeOutput"></div>
+    </div>
+
+    <div class="demo">
+        <h2>Closure Example</h2>
+        <p>Functions retaining access to outer scope variables.</p>
+        <pre><code>function createCounter() {
+    let count = 0; // Private variable
+    return {
+        increment: function() {
+            count++;
+            return count;
+        },
+        decrement: function() {
+            count--;
+            return count;
+        },
+        getCount: function() {
+            return count;
+        }
+    };
+}
+
+const counter = createCounter();
+console.log("Initial:", counter.getCount());
+console.log("Increment:", counter.increment());
+console.log("Increment:", counter.increment());
+console.log("Decrement:", counter.decrement());
+console.log("Final:", counter.getCount());</code></pre>
+        <div class="output" id="closureOutput"></div>
+    </div>
+
+    <div class="demo">
+        <h2>JavaScript Dates</h2>
+        <p>Creating and manipulating Date objects.</p>
+        <pre><code>// Current date and time
+const now = new Date();
+console.log("Current date:", now);
+
+// Specific date
+const birthday = new Date(1990, 5, 15); // June 15, 1990 (months are 0-indexed)
+console.log("Birthday:", birthday);
+
+// From string
+const dateFromString = new Date("2023-12-25");
+console.log("From string:", dateFromString);
+
+// Date methods
+console.log("Year:", now.getFullYear());
+console.log("Month:", now.getMonth() + 1); // 0-indexed, so +1
+console.log("Day:", now.getDate());
+console.log("Hours:", now.getHours());
+console.log("Minutes:", now.getMinutes());
+console.log("Seconds:", now.getSeconds());
+
+// Formatting
+console.log("ISO string:", now.toISOString());
+console.log("Locale string:", now.toLocaleString());
+console.log("Date string:", now.toDateString());
+console.log("Time string:", now.toTimeString());
+
+// Date arithmetic
+const tomorrow = new Date(now);
+tomorrow.setDate(now.getDate() + 1);
+console.log("Tomorrow:", tomorrow);
+
+// Time difference
+const start = new Date(2023, 0, 1);
+const end = new Date(2023, 11, 31);
+const diffTime = Math.abs(end - start);
+const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+console.log("Days in 2023:", diffDays);</code></pre>
+        <div class="output" id="dateOutput"></div>
+    </div>
+
+    <div class="demo">
+        <h2>Date Formatting and Parsing</h2>
+        <p>Custom date formatting and parsing examples.</p>
+        <pre><code>function formatDate(date) {
+    const options = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    };
+    return date.toLocaleDateString('en-US', options);
+}
+
+const today = new Date();
+console.log("Formatted date:", formatDate(today));
+
+// Parsing custom format (simple example)
+function parseCustomDate(dateString) {
+    // Assuming format: YYYY-MM-DD
+    const parts = dateString.split('-');
+    return new Date(parts[0], parts[1] - 1, parts[2]); // Month is 0-indexed
+}
+
+const parsedDate = parseCustomDate("2023-07-04");
+console.log("Parsed date:", parsedDate);
+console.log("Formatted parsed date:", formatDate(parsedDate));</code></pre>
+        <div class="output" id="formatOutput"></div>
+    </div>
+
+    <script>
+        // Run demos and display output
+        function runDemos() {
+            // Scope demo
+            var globalVar = "I'm global with var";
+            let globalLet = "I'm global with let";
+            const globalConst = "I'm global with const";
+
+            function scopeDemo() {
+                var funcVar = "I'm function-scoped var";
+                let funcLet = "I'm block-scoped let";
+                const funcConst = "I'm block-scoped const";
+
+                if (true) {
+                    var blockVar = "I'm var, hoisted to function";
+                    let blockLet = "I'm let, block-scoped";
+                    const blockConst = "I'm const, block-scoped";
+                    console.log("Inside block:", blockVar, blockLet, blockConst);
+                }
+
+                console.log("Inside function:", funcVar, funcLet, funcConst);
+            }
+
+            scopeDemo();
+            console.log("Global:", globalVar, globalLet, globalConst);
+
+            document.getElementById('scopeOutput').textContent = "Check console for scope demo output.";
+
+            // Closure demo
+            function createCounter() {
+                let count = 0;
+                return {
+                    increment: function() { count++; return count; },
+                    decrement: function() { count--; return count; },
+                    getCount: function() { return count; }
+                };
+            }
+
+            const counter = createCounter();
+            const closureResults = [
+                "Initial: " + counter.getCount(),
+                "Increment: " + counter.increment(),
+                "Increment: " + counter.increment(),
+                "Decrement: " + counter.decrement(),
+                "Final: " + counter.getCount()
+            ].join('\n');
+
+            document.getElementById('closureOutput').textContent = closureResults;
+
+            // Date demo
+            const now = new Date();
+            const birthday = new Date(1990, 5, 15);
+            const dateFromString = new Date("2023-12-25");
+
+            const dateResults = [
+                "Current date: " + now,
+                "Birthday: " + birthday,
+                "From string: " + dateFromString,
+                "Year: " + now.getFullYear(),
+                "Month: " + (now.getMonth() + 1),
+                "Day: " + now.getDate(),
+                "Hours: " + now.getHours(),
+                "ISO string: " + now.toISOString(),
+                "Locale string: " + now.toLocaleString()
+            ].join('\n');
+
+            document.getElementById('dateOutput').textContent = dateResults;
+
+            // Format demo
+            function formatDate(date) {
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                return date.toLocaleDateString('en-US', options);
+            }
+
+            function parseCustomDate(dateString) {
+                const parts = dateString.split('-');
+                return new Date(parts[0], parts[1] - 1, parts[2]);
+            }
+
+            const today = new Date();
+            const parsedDate = parseCustomDate("2023-07-04");
+
+            const formatResults = [
+                "Formatted date: " + formatDate(today),
+                "Parsed date: " + parsedDate,
+                "Formatted parsed date: " + formatDate(parsedDate)
+            ].join('\n');
+
+            document.getElementById('formatOutput').textContent = formatResults;
+        }
+
+        runDemos();
+    </script>
+</body>
+</html>

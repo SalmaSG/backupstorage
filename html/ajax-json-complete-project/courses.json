@@ -1,0 +1,93 @@
+[
+  {
+    "id": 1,
+    "title": "JavaScript Basics",
+    "teacher": "Ms. Kavya Sharma",
+    "level": "Beginner",
+    "category": "Programming",
+    "durationWeeks": 4,
+    "students": 42,
+    "rating": 4.7,
+    "price": 999,
+    "skills": ["Variables", "Functions", "Arrays", "Objects"],
+    "description": "Learn the core syntax of JavaScript and build small browser-based examples."
+  },
+  {
+    "id": 2,
+    "title": "DOM and Events",
+    "teacher": "Mr. Arjun Menon",
+    "level": "Beginner",
+    "category": "Frontend",
+    "durationWeeks": 3,
+    "students": 36,
+    "rating": 4.6,
+    "price": 799,
+    "skills": ["DOM", "Events", "Forms", "Validation"],
+    "description": "Create interactive web pages using selectors, event listeners, forms, and buttons."
+  },
+  {
+    "id": 3,
+    "title": "AJAX and JSON",
+    "teacher": "Ms. Meera Iyer",
+    "level": "Intermediate",
+    "category": "Web APIs",
+    "durationWeeks": 2,
+    "students": 58,
+    "rating": 4.9,
+    "price": 1199,
+    "skills": ["AJAX", "JSON", "XMLHttpRequest", "Fetch"],
+    "description": "Load JSON data asynchronously and render it dynamically without refreshing the page."
+  },
+  {
+    "id": 4,
+    "title": "Advanced JavaScript",
+    "teacher": "Mr. Rohit Verma",
+    "level": "Advanced",
+    "category": "Programming",
+    "durationWeeks": 5,
+    "students": 19,
+    "rating": 4.5,
+    "price": 1499,
+    "skills": ["Closures", "Classes", "Modules", "Performance"],
+    "description": "Study deeper JavaScript concepts used in professional application development."
+  },
+  {
+    "id": 5,
+    "title": "Web APIs Workshop",
+    "teacher": "Ms. Sana Khan",
+    "level": "Intermediate",
+    "category": "Web APIs",
+    "durationWeeks": 3,
+    "students": 31,
+    "rating": 4.8,
+    "price": 1299,
+    "skills": ["Storage", "History", "Geolocation", "Workers"],
+    "description": "Explore useful browser APIs and connect them with real page interactions."
+  },
+  {
+    "id": 6,
+    "title": "Responsive UI Design",
+    "teacher": "Mr. Nikhil Rao",
+    "level": "Intermediate",
+    "category": "Design",
+    "durationWeeks": 4,
+    "students": 47,
+    "rating": 4.7,
+    "price": 1399,
+    "skills": ["Flexbox", "Grid", "Media Queries", "Accessibility"],
+    "description": "Design clean layouts that work smoothly on mobiles, tablets, and desktops."
+  },
+  {
+    "id": 7,
+    "title": "Frontend Project Lab",
+    "teacher": "Ms. Priya Nair",
+    "level": "Advanced",
+    "category": "Frontend",
+    "durationWeeks": 6,
+    "students": 24,
+    "rating": 4.9,
+    "price": 1999,
+    "skills": ["Planning", "Components", "State", "Deployment"],
+    "description": "Build a polished frontend project from data design to final browser testing."
+  }
+]

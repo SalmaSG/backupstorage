@@ -1,0 +1,81 @@
+:root {
+  --bg: #f7fafc;
+  --card: #ffffff;
+  --text: #1f2937;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --border: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.page-header {
+  padding: 4rem 1.5rem 2rem;
+  text-align: center;
+  background: var(--accent);
+  color: white;
+}
+
+.page-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 36rem;
+  margin-inline: auto;
+  opacity: 0.9;
+}
+
+.content {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 48rem;
+  margin: -2rem auto 2rem;
+  padding: 0 1.5rem 2rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: var(--accent);
+}
+
+.card ul {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.card li {
+  margin-bottom: 0.75rem;
+}
+
+.page-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: #475569;
+}
+
+code {
+  background: var(--accent-soft);
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.35rem;
+}

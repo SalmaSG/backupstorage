@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Basics Demo</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background-color: #f4f6f8;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<h1>JavaScript Concepts Demo</h1>
+
+<h2>Click buttons to see output</h2>
+
+<button onclick="showNumbers()">Numbers</button>
+<button onclick="showStrings()">Strings</button>
+<button onclick="showLoops()">Loops</button>
+<button onclick="showFunctions()">Functions</button>
+
+<div id="output">Output will appear here...</div>
+
+<script>
+    function showNumbers() {
+        let num1 = 10;
+        let num2 = 5;
+
+        let result = `
+        <h3>Numbers</h3>
+        Addition: ${num1 + num2} <br>
+        Subtraction: ${num1 - num2} <br>
+        Multiplication: ${num1 * num2} <br>
+        Division: ${num1 / num2} <br>
+        Power (2^3): ${Math.pow(2,3)} <br>
+        Random: ${Math.random()}
+        `;
+
+        document.getElementById("output").innerHTML = result;
+    }
+
+    function showStrings() {
+        let name = "Salma";
+
+        let result = `
+        <h3>Strings</h3>
+        Length: ${name.length} <br>
+        Uppercase: ${name.toUpperCase()} <br>
+        Lowercase: ${name.toLowerCase()} <br>
+        Substring: ${name.substring(0,3)} <br>
+        Includes 'ma': ${name.includes("ma")} <br>
+        Greeting: Hello, ${name}!
+        `;
+
+        document.getElementById("output").innerHTML = result;
+    }
+
+    function showLoops() {
+        let text = "<h3>Loops</h3>";
+
+        text += "<b>For Loop:</b><br>";
+        for (let i = 1; i <= 5; i++) {
+            text += i + " ";
+        }
+
+        text += "<br><b>While Loop:</b><br>";
+        let i = 1;
+        while (i <= 5) {
+            text += i + " ";
+            i++;
+        }
+
+        text += "<br><b>Do While Loop:</b><br>";
+        let j = 1;
+        do {
+            text += j + " ";
+            j++;
+        } while (j <= 5);
+
+        document.getElementById("output").innerHTML = text;
+    }
+
+    function showFunctions() {
+        function add(a, b) {
+            return a + b;
+        }
+
+        const multiply = (a, b) => a * b;
+
+        function greet(name = "Guest") {
+            return "Hello " + name;
+        }
+
+        let result = `
+        <h3>Functions</h3>
+        Add(10,20): ${add(10,20)} <br>
+        Multiply(5,4): ${multiply(5,4)} <br>
+        Greet(): ${greet()} <br>
+        Greet("Salma"): ${greet("Salma")}
+        `;
+
+        document.getElementById("output").innerHTML = result;
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulb On/Off Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f0f0f0;
+        }
+        .bulb {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background-color: #ddd;
+            border: 2px solid #ccc;
+            transition: background-color 0.3s ease;
+        }
+        .bulb.on {
+            background-color: #ffff00;
+            box-shadow: 0 0 50px #ffff00;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .status {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bulb On/Off Demo</h1>
+    <div class="bulb" id="bulb"></div>
+    <button onclick="toggleBulb()">Toggle Bulb</button>
+    <div class="status" id="status">Bulb is OFF</div>
+
+    <script>
+        let isOn = false;
+
+        function toggleBulb() {
+            const bulb = document.getElementById('bulb');
+            const status = document.getElementById('status');
+
+            if (isOn) {
+                bulb.classList.remove('on');
+                status.textContent = 'Bulb is OFF';
+                isOn = false;
+            } else {
+                bulb.classList.add('on');
+                status.textContent = 'Bulb is ON';
+                isOn = true;
+            }
+        }
+    </script>
+</body>
+</html>

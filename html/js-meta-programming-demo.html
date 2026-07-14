@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Meta Programming Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; margin: 24px; }
+    h1 { color: #1d3557; }
+    button { margin: 8px 0; padding: 10px 16px; cursor: pointer; }
+    pre { background: #f1f1f1; padding: 12px; border-radius: 6px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>JavaScript Meta Programming Demo</h1>
+  <p>This demo shows examples of <strong>Proxy</strong>, <strong>Reflect</strong>, and <strong>Symbol</strong> usage.</p>
+
+  <section>
+    <h2>What is the difference?</h2>
+    <ul>
+      <li><strong>Proxy</strong> wraps an object and intercepts operations like <code>get</code>, <code>set</code>, and <code>deleteProperty</code>. It is used to customize behavior when code interacts with an object.</li>
+      <li><strong>Reflect</strong> provides methods that mirror low-level object operations, such as <code>Reflect.get</code>, <code>Reflect.set</code>, and <code>Reflect.ownKeys</code>. It is often used inside proxy handlers or when you want functional access to default behavior.</li>
+      <li><strong>Symbol</strong> creates unique property keys that do not collide with string keys and are hidden from normal enumeration. Symbols are used for meta-programming, custom object behavior, and private-like properties.</li>
+    </ul>
+  </section>
+
+  <button id="proxyBtn">Run Proxy Example</button>
+  <button id="reflectBtn">Run Reflect Example</button>
+  <button id="symbolBtn">Run Symbol Example</button>
+
+  <h2>Output</h2>
+  <pre id="output">Click a button to run a demo.</pre>
+
+  <script>
+    const output = document.getElementById('output');
+
+    function log(...values) {
+      const text = values.map(v => (typeof v === 'object' ? JSON.stringify(v, null, 2) : String(v))).join(' ');
+      output.textContent += '\n' + text;
+    }
+
+    function clear() {
+      output.textContent = 'Running...';
+    }
+
+    document.getElementById('proxyBtn').addEventListener('click', () => {
+      clear();
+      const target = {
+        name: 'Alice',
+        age: 30,
+        role: 'developer'
+      };
+
+      const handler = {
+        get(obj, prop) {
+          if (prop === 'age') {
+            return obj[prop] + ' years';
+          }
+          return Reflect.get(obj, prop);
+        },
+        set(obj, prop, value) {
+          if (prop === 'age' && typeof value !== 'number') {
+            throw new TypeError('Age must be a number.');
+          }
+          return Reflect.set(obj, prop, value);
+        },
+        deleteProperty(obj, prop) {
+          log(`Preventing deletion of property: ${prop}`);
+          return false;
+        }
+      };
+
+      const proxy = new Proxy(target, handler);
+      log('Proxy get name:', proxy.name);
+      log('Proxy get age:', proxy.age);
+      proxy.age = 31;
+      log('Updated age via Proxy:', proxy.age);
+      try {
+        proxy.age = 'thirty-two';
+      } catch (error) {
+        log('Error:', error.message);
+      }
+      log('Target object after proxy update:', target);
+      delete proxy.role;
+      log('Role still exists:', proxy.role);
+    });
+
+    document.getElementById('reflectBtn').addEventListener('click', () => {
+      clear();
+      const person = { firstName: 'Bob', lastName: 'Smith' };
+
+      const isExtensible = Reflect.isExtensible(person);
+      log('Initially extensible:', isExtensible);
+
+      const success = Reflect.preventExtensions(person);
+      log('Prevent extensions success:', success);
+      log('Now extensible:', Reflect.isExtensible(person));
+
+      const fullName = Reflect.get(person, 'firstName') + ' ' + Reflect.get(person, 'lastName');
+      log('Full name via Reflect.get:', fullName);
+
+      const addResult = Reflect.set(person, 'age', 42);
+      log('Reflect.set age result:', addResult);
+      log('Person object after Reflect.set:', person);
+
+      const ownKeys = Reflect.ownKeys(person);
+      log('Own property keys:', ownKeys);
+    });
+
+    document.getElementById('symbolBtn').addEventListener('click', () => {
+      clear();
+      const uid = Symbol('user-id');
+      const user = {
+        name: 'Carol',
+        [uid]: 98765,
+      };
+
+      log('Regular keys:', Object.keys(user));
+      log('Symbol keys:', Object.getOwnPropertySymbols(user));
+      log('Symbol value:', user[uid]);
+
+      const hiddenMethod = Symbol('hiddenMethod');
+      user[hiddenMethod] = function () {
+        return `Hello, ${this.name}!`;
+      };
+      log('Hidden method call:', user[hiddenMethod]());
+
+      const metaSymbol = Symbol.for('app.metadata');
+      user[metaSymbol] = { created: new Date().toISOString() };
+      log('Shared symbol metadata:', user[Symbol.for('app.metadata')]);
+    });
+  </script>
+</body>
+</html>

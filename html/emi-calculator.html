@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMI Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        input[type="number"],
+        input[type="range"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus,
+        input[type="range"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        input[type="range"] {
+            padding: 5px;
+            cursor: pointer;
+            height: 8px;
+        }
+
+        .value-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .current-value {
+            background: #f5f5f5;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-weight: 600;
+            color: #667eea;
+            font-size: 0.9em;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .result-label {
+            font-size: 0.85em;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .result-value {
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .amortization-table {
+            margin-top: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border: none;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        .charts-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            height: 400px;
+        }
+
+        .chart-title {
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        canvas {
+            max-height: 320px;
+        }
+
+        .info-text {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .main-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .charts-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 EMI Calculator</h1>
+
+        <div class="main-wrapper">
+            <!-- Input Form -->
+            <div class="card">
+                <div class="section-title">Loan Details</div>
+
+                <div class="input-group">
+                    <label for="loanAmount">Loan Amount (₹)</label>
+                    <input type="number" id="loanAmount" value="500000" min="10000" max="10000000" step="10000">
+                    <div class="value-display">
+                        <span class="current-value" id="loanAmountDisplay">₹5,00,000</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="interestRate">Annual Interest Rate (%)</label>
+                    <input type="number" id="interestRate" value="8.5" min="1" max="30" step="0.1">
+                    <div class="value-display">
+                        <span class="current-value" id="interestRateDisplay">8.5%</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="tenure">Loan Tenure (Months)</label>
+                    <input type="number" id="tenure" value="60" min="6" max="360" step="1">
+                    <div class="value-display">
+                        <span class="current-value" id="tenureDisplay">60 months (5 years)</span>
+                    </div>
+                </div>
+
+                <button onclick="calculateEMI()">Calculate EMI</button>
+
+                <!-- Results -->
+                <div id="resultsContainer" style="display: none;">
+                    <div class="section-title" style="margin-top: 30px;">Results</div>
+                    <div class="results-grid">
+                        <div class="result-box">
+                            <div class="result-label">Monthly EMI</div>
+                            <div class="result-value" id="emiResult">₹0</div>
+                        </div>
+                        <div class="result-box">
+                            <div class="result-label">Total Amount Payable</div>
+                            <div class="result-value" id="totalAmountResult">₹0</div>
+                        </div>
+                        <div class="result-box">
+                            <div class="result-label">Total Interest Payable</div>
+                            <div class="result-value" id="totalInterestResult">₹0</div>
+                        </div>
+                        <div class="result-box">
+                            <div class="result-label">Interest as % of Principal</div>
+                            <div class="result-value" id="interestPercentResult">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div>
+                <div class="chart-container">
+                    <div class="chart-title">Principal vs Interest</div>
+                    <canvas id="principalInterestChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row 2 -->
+        <div class="charts-wrapper">
+            <div class="chart-container">
+                <div class="chart-title">Monthly Payment Breakdown</div>
+                <canvas id="paymentBreakdownChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">Outstanding Balance Over Time</div>
+                <canvas id="balanceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Amortization Schedule -->
+        <div class="card" id="amortizationContainer" style="display: none; margin-top: 30px;">
+            <div class="section-title">Amortization Schedule</div>
+            <p class="info-text">First 12 months shown. Showing only principal and interest breakdown for each month.</p>
+            <div class="amortization-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>EMI (₹)</th>
+                            <th>Principal (₹)</th>
+                            <th>Interest (₹)</th>
+                            <th>Balance (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="amortizationBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let pieChart, paymentChart, balanceChart;
+
+        // Format number as Indian currency
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Format number with commas
+        function formatNumber(num) {
+            return new Intl.NumberFormat('en-IN').format(num.toFixed(0));
+        }
+
+        // Update display values as user types
+        document.getElementById('loanAmount').addEventListener('input', function() {
+            document.getElementById('loanAmountDisplay').textContent = formatCurrency(this.value);
+        });
+
+        document.getElementById('interestRate').addEventListener('input', function() {
+            document.getElementById('interestRateDisplay').textContent = this.value + '%';
+        });
+
+        document.getElementById('tenure').addEventListener('input', function() {
+            const years = (this.value / 12).toFixed(1);
+            document.getElementById('tenureDisplay').textContent = this.value + ' months (' + years + ' years)';
+        });
+
+        function calculateEMI() {
+            const principal = parseFloat(document.getElementById('loanAmount').value);
+            const annualRate = parseFloat(document.getElementById('interestRate').value);
+            const months = parseInt(document.getElementById('tenure').value);
+
+            if (!principal || !annualRate || !months) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            const monthlyRate = annualRate / 12 / 100;
+            const emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) / 
+                       (Math.pow(1 + monthlyRate, months) - 1);
+            const totalAmount = emi * months;
+            const totalInterest = totalAmount - principal;
+            const interestPercent = (totalInterest / principal) * 100;
+
+            // Update results
+            document.getElementById('emiResult').textContent = formatCurrency(emi);
+            document.getElementById('totalAmountResult').textContent = formatCurrency(totalAmount);
+            document.getElementById('totalInterestResult').textContent = formatCurrency(totalInterest);
+            document.getElementById('interestPercentResult').textContent = interestPercent.toFixed(2) + '%';
+            document.getElementById('resultsContainer').style.display = 'block';
+            document.getElementById('amortizationContainer').style.display = 'block';
+
+            // Generate amortization schedule
+            generateAmortizationSchedule(principal, monthlyRate, months, emi);
+
+            // Update charts
+            updateCharts(principal, totalInterest, emi, monthlyRate, months, totalAmount);
+        }
+
+        function generateAmortizationSchedule(principal, monthlyRate, months, emi) {
+            let balance = principal;
+            const tbody = document.getElementById('amortizationBody');
+            tbody.innerHTML = '';
+
+            // Show first 12 months
+            const rowsToShow = Math.min(12, months);
+            
+            for (let month = 1; month <= rowsToShow; month++) {
+                const interest = balance * monthlyRate;
+                const principalPay = emi - interest;
+                balance -= principalPay;
+
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${month}</td>
+                    <td>${formatCurrency(emi)}</td>
+                    <td>${formatCurrency(principalPay)}</td>
+                    <td>${formatCurrency(interest)}</td>
+                    <td>${formatCurrency(Math.max(0, balance))}</td>
+                `;
+            }
+
+            if (months > 12) {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td colspan="5" style="text-align: center; color: #999; font-style: italic;">... ${months - 12} more months</td>
+                `;
+            }
+        }
+
+        function updateCharts(principal, totalInterest, emi, monthlyRate, months, totalAmount) {
+            // Principal vs Interest Pie Chart
+            const pieCtx = document.getElementById('principalInterestChart').getContext('2d');
+            
+            if (pieChart) {
+                pieChart.destroy();
+            }
+            
+            pieChart = new Chart(pieCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Principal', 'Interest'],
+                    datasets: [{
+                        data: [principal, totalInterest],
+                        backgroundColor: ['#667eea', '#764ba2'],
+                        borderColor: ['#667eea', '#764ba2'],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 12, weight: '600' },
+                                padding: 15
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Payment Breakdown Bar Chart
+            const paymentCtx = document.getElementById('paymentBreakdownChart').getContext('2d');
+            
+            if (paymentChart) {
+                paymentChart.destroy();
+            }
+            
+            paymentChart = new Chart(paymentCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Principal', 'Interest', 'Total Amount'],
+                    datasets: [{
+                        label: 'Amount (₹)',
+                        data: [principal, totalInterest, totalAmount],
+                        backgroundColor: ['#667eea', '#764ba2', '#f093fb'],
+                        borderRadius: 8,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + value.toLocaleString('en-IN');
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Outstanding Balance Line Chart
+            let balance = principal;
+            const balanceData = [principal];
+            const monthLabels = ['0'];
+
+            for (let month = 1; month <= months; month++) {
+                const interest = balance * monthlyRate;
+                const principalPay = emi - interest;
+                balance -= principalPay;
+                
+                if (month % Math.ceil(months / 12) === 0 || month === months) {
+                    balanceData.push(Math.max(0, balance));
+                    monthLabels.push(month.toString());
+                }
+            }
+
+            const balanceCtx = document.getElementById('balanceChart').getContext('2d');
+            
+            if (balanceChart) {
+                balanceChart.destroy();
+            }
+            
+            balanceChart = new Chart(balanceCtx, {
+                type: 'line',
+                data: {
+                    labels: monthLabels,
+                    datasets: [{
+                        label: 'Outstanding Balance (₹)',
+                        data: balanceData,
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#667eea',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                font: { size: 12, weight: '600' }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + (value / 100000).toFixed(0) + 'L';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Calculate on load with default values
+        window.addEventListener('load', calculateEMI);
+    </script>
+</body>
+</html>

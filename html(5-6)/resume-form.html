@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .add-more {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .add-more:hover {
+            background: #764ba2;
+        }
+
+        .experience-item,
+        .education-item,
+        .skill-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .remove-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .remove-btn:hover {
+            background: #c0392b;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button[type="submit"],
+        button[type="reset"] {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+
+        button[type="submit"] {
+            background: #667eea;
+            color: white;
+        }
+
+        button[type="submit"]:hover {
+            background: #764ba2;
+        }
+
+        button[type="reset"] {
+            background: #95a5a6;
+            color: white;
+        }
+
+        button[type="reset"]:hover {
+            background: #7f8c8d;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📄 Professional Resume Form</h1>
+
+        <form id="resumeForm">
+            <!-- Personal Information Section -->
+            <div class="section">
+                <div class="section-title">👤 Personal Information</div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890">
+                    </div>
+                </div>
+
+                <div class="form-row form-row.full">
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" name="address" placeholder="123 Main Street, City, State">
+                    </div>
+                </div>
+
+                <div class="form-row form-row.full">
+                    <div class="form-group">
+                        <label for="summary">Professional Summary</label>
+                        <textarea id="summary" name="summary" placeholder="Brief overview of your professional background and goals..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Section -->
+            <div class="section">
+                <div class="section-title">🎓 Education</div>
+                
+                <div id="educationContainer">
+                    <div class="education-item">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="schoolName0">School/University Name *</label>
+                                <input type="text" name="schoolName" placeholder="XYZ University" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="degree0">Degree *</label>
+                                <input type="text" name="degree" placeholder="Bachelor of Science" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fieldOfStudy0">Field of Study *</label>
+                                <input type="text" name="fieldOfStudy" placeholder="Computer Science" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="graduationYear0">Graduation Year</label>
+                                <input type="date" name="graduationYear">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="gpa0">GPA</label>
+                            <input type="text" name="gpa" placeholder="3.8/4.0">
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="add-more" onclick="addEducation()">+ Add Education</button>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="section">
+                <div class="section-title">💼 Work Experience</div>
+                
+                <div id="experienceContainer">
+                    <div class="experience-item">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jobTitle0">Job Title *</label>
+                                <input type="text" name="jobTitle" placeholder="Senior Developer" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="company0">Company Name *</label>
+                                <input type="text" name="company" placeholder="Tech Company Inc." required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="startDate0">Start Date</label>
+                                <input type="date" name="startDate">
+                            </div>
+                            <div class="form-group">
+                                <label for="endDate0">End Date</label>
+                                <input type="date" name="endDate">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobDescription0">Job Description *</label>
+                            <textarea name="jobDescription" placeholder="Describe your responsibilities and achievements..." required></textarea>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="add-more" onclick="addExperience()">+ Add Experience</button>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="section">
+                <div class="section-title">🎯 Skills</div>
+                
+                <div id="skillsContainer">
+                    <div class="skill-item">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="skillName0">Skill Name *</label>
+                                <input type="text" name="skillName" placeholder="JavaScript" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="proficiency0">Proficiency Level</label>
+                                <select name="proficiency">
+                                    <option value="">Select Level</option>
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                    <option value="expert">Expert</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="add-more" onclick="addSkill()">+ Add Skill</button>
+            </div>
+
+            <!-- Certifications Section -->
+            <div class="section">
+                <div class="section-title">📜 Certifications</div>
+                
+                <div class="form-group">
+                    <label for="certifications">Certifications (one per line)</label>
+                    <textarea id="certifications" name="certifications" placeholder="AWS Certified Solutions Architect&#10;Google Cloud Professional Data Engineer"></textarea>
+                </div>
+            </div>
+
+            <!-- Submit Buttons -->
+            <div class="button-group">
+                <button type="submit">✅ Submit Resume</button>
+                <button type="reset">🔄 Clear Form</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let educationCount = 1;
+        let experienceCount = 1;
+        let skillsCount = 1;
+
+        function addEducation() {
+            const container = document.getElementById('educationContainer');
+            const newItem = document.createElement('div');
+            newItem.className = 'education-item';
+            newItem.innerHTML = `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>School/University Name *</label>
+                        <input type="text" name="schoolName" placeholder="XYZ University" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Degree *</label>
+                        <input type="text" name="degree" placeholder="Bachelor of Science" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Field of Study *</label>
+                        <input type="text" name="fieldOfStudy" placeholder="Computer Science" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Graduation Year</label>
+                        <input type="date" name="graduationYear">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>GPA</label>
+                    <input type="text" name="gpa" placeholder="3.8/4.0">
+                </div>
+                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">✕ Remove</button>
+            `;
+            container.appendChild(newItem);
+            educationCount++;
+        }
+
+        function addExperience() {
+            const container = document.getElementById('experienceContainer');
+            const newItem = document.createElement('div');
+            newItem.className = 'experience-item';
+            newItem.innerHTML = `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Job Title *</label>
+                        <input type="text" name="jobTitle" placeholder="Senior Developer" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Company Name *</label>
+                        <input type="text" name="company" placeholder="Tech Company Inc." required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" name="startDate">
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="date" name="endDate">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Job Description *</label>
+                    <textarea name="jobDescription" placeholder="Describe your responsibilities and achievements..." required></textarea>
+                </div>
+                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">✕ Remove</button>
+            `;
+            container.appendChild(newItem);
+            experienceCount++;
+        }
+
+        function addSkill() {
+            const container = document.getElementById('skillsContainer');
+            const newItem = document.createElement('div');
+            newItem.className = 'skill-item';
+            newItem.innerHTML = `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Skill Name *</label>
+                        <input type="text" name="skillName" placeholder="JavaScript" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Proficiency Level</label>
+                        <select name="proficiency">
+                            <option value="">Select Level</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                            <option value="expert">Expert</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">✕ Remove</button>
+            `;
+            container.appendChild(newItem);
+            skillsCount++;
+        }
+
+        document.getElementById('resumeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const resumeData = {
+                personal: {
+                    firstName: formData.get('firstName'),
+                    lastName: formData.get('lastName'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    address: formData.get('address'),
+                    summary: formData.get('summary')
+                }
+            };
+
+            console.log('Resume submitted:', resumeData);
+            alert('✅ Resume submitted successfully! Check the browser console for details.');
+        });
+    </script>
+</body>
+</html>

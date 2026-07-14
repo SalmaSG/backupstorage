@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Temporal API Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        .intro { background-color: #e8f4fd; padding: 15px; border-left: 5px solid #007acc; margin-bottom: 20px; }
+        .demo { background-color: #f9f9f9; padding: 15px; border-left: 5px solid #28a745; margin-bottom: 20px; }
+        code { background-color: #e8e8e8; padding: 2px 4px; border-radius: 3px; }
+        pre { background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto; }
+        .output { background-color: #e0f7e0; padding: 10px; border-radius: 5px; margin-top: 10px; }
+        .note { background-color: #fff3cd; padding: 10px; border: 1px solid #ffeaa7; border-radius: 5px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Temporal API Demo</h1>
+
+    <div class="intro">
+        <h2>What is Temporal?</h2>
+        <p>The Temporal API is a modern JavaScript proposal for handling dates and times. It's designed to replace the problematic <code>Date</code> object with a more reliable, immutable, and comprehensive system. Key benefits:</p>
+        <ul>
+            <li><strong>Immutable:</strong> Temporal objects cannot be modified after creation, preventing bugs from accidental mutations.</li>
+            <li><strong>Precise:</strong> Supports nanosecond precision and handles time zones correctly.</li>
+            <li><strong>Intuitive:</strong> Clear separation between calendar dates, wall-clock times, and instants in time.</li>
+            <li><strong>International:</strong> Built-in support for different calendars and time zones.</li>
+            <li><strong>Safe:</strong> No invalid dates or ambiguous representations.</li>
+        </ul>
+        <p><strong>Note:</strong> Temporal is currently a Stage 3 proposal. It may not be available in all browsers yet. Check <a href="https://caniuse.com/temporal" target="_blank">caniuse.com/temporal</a> for current support.</p>
+    </div>
+
+    <div class="note">
+        <strong>Browser Support:</strong> If Temporal is not supported, the demos below will show errors. You may need to use a polyfill or enable experimental features in your browser.
+    </div>
+
+    <div class="demo">
+        <h2>Basic Temporal Objects</h2>
+        <p>Temporal provides several key classes:</p>
+        <ul>
+            <li><code>Temporal.Instant</code> - A point in time (timestamp)</li>
+            <li><code>Temporal.ZonedDateTime</code> - Date and time with time zone</li>
+            <li><code>Temporal.PlainDate</code> - Calendar date without time</li>
+            <li><code>Temporal.PlainTime</code> - Wall-clock time without date</li>
+            <li><code>Temporal.PlainDateTime</code> - Date and time without time zone</li>
+            <li><code>Temporal.Duration</code> - A duration of time</li>
+        </ul>
+        <pre><code>// Current instant
+const now = Temporal.Now.instant();
+console.log("Current instant:", now);
+
+// Current date and time in local time zone
+const nowZoned = Temporal.Now.zonedDateTimeISO();
+console.log("Current zoned date-time:", nowZoned);
+
+// Plain date
+const today = Temporal.Now.plainDateISO();
+console.log("Today's date:", today);
+
+// Plain time
+const currentTime = Temporal.Now.plainTimeISO();
+console.log("Current time:", currentTime);</code></pre>
+        <div class="output" id="basicOutput"></div>
+    </div>
+
+    <div class="demo">
+        <h2>Creating Temporal Objects</h2>
+        <p>Examples of creating different Temporal types from various inputs.</p>
+        <pre><code>// From ISO string
+const dateFromISO = Temporal.PlainDate.from("2023-12-25");
+console.log("Date from ISO:", dateFromISO);
+
+// From components
+const dateFromComponents = new Temporal.PlainDate(2023, 12, 25);
+console.log("Date from components:", dateFromComponents);
+
+// Zoned date-time
+const zonedDateTime = Temporal.ZonedDateTime.from({
+    year: 2023,
+    month: 12,
+    day: 25,
+    hour: 10,
+    minute: 30,
+    second: 0,
+    timeZone: "America/New_York"
+});
+console.log("Zoned date-time:", zonedDateTime);
+
+// Duration
+const duration = Temporal.Duration.from({ hours: 2, minutes: 30 });
+console.log("Duration:", duration);</code></pre>
+        <div class="output" id="createOutput"></div>
+    </div>
+
+    <div class="demo">
+        <h2>Date Arithmetic</h2>
+        <p>Temporal makes date calculations intuitive and safe.</p>
+        <pre><code>const today = Temporal.Now.plainDateISO();
+console.log("Today:", today);
+
+// Add days
+const tomorrow = today.add({ days: 1 });
+console.log("Tomorrow:", tomorrow);
+
+// Subtract weeks
+const lastWeek = today.subtract({ weeks: 1 });
+console.log("Last week:", lastWeek);
+
+// Add duration
+const duration = Temporal.Duration.from({ days: 7, hours: 12 });
+const nextWeek = today.add(duration);
+console.log("Next week + 12 hours:", nextWeek);
+
+// Difference between dates
+const futureDate = new Temporal.PlainDate(2024, 6, 15);
+const diff = today.until(futureDate);
+console.log("Days until future date:", diff.days);</code></pre>
+        <div class="output" id="arithmeticOutput"></div>
+    </div>
+
+    <div class="demo">
+        <h2>Time Zones and Formatting</h2>
+        <p>Handling time zones and formatting dates.</p>
+        <pre><code>// Create a zoned date-time
+const event = Temporal.ZonedDateTime.from({
+    year: 2023,
+    month: 12,
+    day: 25,
+    hour: 0,
+    minute: 0,
+    second: 0,
+    timeZone: "UTC"
+});
+
+console.log("Event in UTC:", event);
+
+// Convert to different time zone
+const eventInNY = event.withTimeZone("America/New_York");
+console.log("Event in New York:", eventInNY);
+
+const eventInTokyo = event.withTimeZone("Asia/Tokyo");
+console.log("Event in Tokyo:", eventInTokyo);
+
+// Formatting
+console.log("ISO string:", event.toString());
+console.log("Locale string:", event.toLocaleString());
+
+// Plain date-time from zoned
+const plainDateTime = event.toPlainDateTime();
+console.log("Plain date-time:", plainDateTime);</code></pre>
+        <div class="output" id="timezoneOutput"></div>
+    </div>
+
+    <div class="demo">
+        <h2>Comparison with Date Object</h2>
+        <p>Why Temporal is better than the legacy Date object.</p>
+        <pre><code>// Legacy Date issues
+const date1 = new Date("2023-12-25");
+const date2 = new Date("2023-12-25");
+console.log("Date equality:", date1.getTime() === date2.getTime()); // true, but confusing
+
+// Adding days with Date (error-prone)
+const originalDate = new Date("2023-12-25");
+const nextDay = new Date(originalDate);
+nextDay.setDate(originalDate.getDate() + 1);
+console.log("Legacy Date +1 day:", nextDay.toISOString().split('T')[0]);
+
+// Temporal equivalent (clear and safe)
+const temporalDate = Temporal.PlainDate.from("2023-12-25");
+const temporalNextDay = temporalDate.add({ days: 1 });
+console.log("Temporal +1 day:", temporalNextDay.toString());
+
+// Time zone handling
+const legacyDate = new Date(); // Local time
+console.log("Legacy Date timezone:", legacyDate.toString());
+
+const temporalZoned = Temporal.Now.zonedDateTimeISO();
+console.log("Temporal timezone:", temporalZoned.timeZone);</code></pre>
+        <div class="output" id="comparisonOutput"></div>
+    </div>
+
+    <script>
+        function runDemos() {
+            if (typeof Temporal === 'undefined') {
+                document.querySelectorAll('.output').forEach(el => {
+                    el.textContent = "Temporal API not supported in this browser. Try a modern browser or use a polyfill.";
+                });
+                return;
+            }
+
+            try {
+                // Basic demo
+                const now = Temporal.Now.instant();
+                const nowZoned = Temporal.Now.zonedDateTimeISO();
+                const today = Temporal.Now.plainDateISO();
+                const currentTime = Temporal.Now.plainTimeISO();
+
+                document.getElementById('basicOutput').textContent = [
+                    "Current instant: " + now,
+                    "Current zoned date-time: " + nowZoned,
+                    "Today's date: " + today,
+                    "Current time: " + currentTime
+                ].join('\n');
+
+                // Create demo
+                const dateFromISO = Temporal.PlainDate.from("2023-12-25");
+                const dateFromComponents = new Temporal.PlainDate(2023, 12, 25);
+                const zonedDateTime = Temporal.ZonedDateTime.from({
+                    year: 2023, month: 12, day: 25, hour: 10, minute: 30, second: 0,
+                    timeZone: "America/New_York"
+                });
+                const duration = Temporal.Duration.from({ hours: 2, minutes: 30 });
+
+                document.getElementById('createOutput').textContent = [
+                    "Date from ISO: " + dateFromISO,
+                    "Date from components: " + dateFromComponents,
+                    "Zoned date-time: " + zonedDateTime,
+                    "Duration: " + duration
+                ].join('\n');
+
+                // Arithmetic demo
+                const today2 = Temporal.Now.plainDateISO();
+                const tomorrow = today2.add({ days: 1 });
+                const lastWeek = today2.subtract({ weeks: 1 });
+                const duration2 = Temporal.Duration.from({ days: 7, hours: 12 });
+                const nextWeek = today2.add(duration2);
+                const futureDate = new Temporal.PlainDate(2024, 6, 15);
+                const diff = today2.until(futureDate);
+
+                document.getElementById('arithmeticOutput').textContent = [
+                    "Today: " + today2,
+                    "Tomorrow: " + tomorrow,
+                    "Last week: " + lastWeek,
+                    "Next week + 12 hours: " + nextWeek,
+                    "Days until future date: " + diff.days
+                ].join('\n');
+
+                // Timezone demo
+                const event = Temporal.ZonedDateTime.from({
+                    year: 2023, month: 12, day: 25, hour: 0, minute: 0, second: 0,
+                    timeZone: "UTC"
+                });
+                const eventInNY = event.withTimeZone("America/New_York");
+                const eventInTokyo = event.withTimeZone("Asia/Tokyo");
+                const plainDateTime = event.toPlainDateTime();
+
+                document.getElementById('timezoneOutput').textContent = [
+                    "Event in UTC: " + event,
+                    "Event in New York: " + eventInNY,
+                    "Event in Tokyo: " + eventInTokyo,
+                    "ISO string: " + event.toString(),
+                    "Plain date-time: " + plainDateTime
+                ].join('\n');
+
+                // Comparison demo
+                const date1 = new Date("2023-12-25");
+                const date2 = new Date("2023-12-25");
+                const originalDate = new Date("2023-12-25");
+                const nextDay = new Date(originalDate);
+                nextDay.setDate(originalDate.getDate() + 1);
+                const temporalDate = Temporal.PlainDate.from("2023-12-25");
+                const temporalNextDay = temporalDate.add({ days: 1 });
+                const legacyDate = new Date();
+                const temporalZoned = Temporal.Now.zonedDateTimeISO();
+
+                document.getElementById('comparisonOutput').textContent = [
+                    "Date equality: " + (date1.getTime() === date2.getTime()),
+                    "Legacy Date +1 day: " + nextDay.toISOString().split('T')[0],
+                    "Temporal +1 day: " + temporalNextDay.toString(),
+                    "Legacy Date timezone: " + legacyDate.toString().split(' (')[0],
+                    "Temporal timezone: " + temporalZoned.timeZone
+                ].join('\n');
+
+            } catch (error) {
+                document.querySelectorAll('.output').forEach(el => {
+                    el.textContent = "Error running demos: " + error.message;
+                });
+            }
+        }
+
+        runDemos();
+    </script>
+</body>
+</html>

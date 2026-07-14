@@ -1,0 +1,32 @@
+/* Universal Selector */
+* {
+    font-family: Arial;
+}
+
+/* Element Selector */
+p {
+    color: brown;
+    margin: 10px;
+}
+
+/* ID Selector */
+#name {
+    color: red;
+    font-weight: bold;
+}
+
+/* Class Selector */
+.section {
+    background-color: #f2f2f2;
+    border-radius: 10px;
+}
+
+/* Group Selector */
+h1, h2 {
+    text-align: center;
+}
+
+/* Body Styling */
+body {
+    background-color: #e6f2ff;
+}

@@ -1,0 +1,56 @@
+.example-box {
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  margin: 1rem 0;
+  background: #f8fafc;
+}
+
+.link-example {
+  display: inline-block;
+  margin-right: 1rem;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link-example:hover {
+  text-decoration: underline;
+}
+
+.example-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.example-table th,
+.example-table td {
+  border: 1px solid #d1d5db;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.example-table th {
+  background: #eff6ff;
+}
+
+.position-demo {
+  position: relative;
+  min-height: 120px;
+  border: 1px dashed #94a3b8;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin: 1rem 0;
+  background: #ffffff;
+}
+
+.position-box {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.6rem 1rem;
+  background: #2563eb;
+  color: white;
+  border-radius: 0.5rem;
+}

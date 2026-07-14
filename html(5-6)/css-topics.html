@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Topics Explained</title>
+  <script src="https://kit.fontawesome.com/4e3b79de70.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="css/introduction.css" />
+  <link rel="stylesheet" href="css/topics.css" />
+</head>
+<body>
+  <header class="page-header">
+    <h1>Easy CSS Topics</h1>
+    <p class="subtitle">Learn fonts, links, tables, lists, max-width, and position with hands-on examples.</p>
+  </header>
+
+  <main class="content">
+    <section class="card">
+      <h2>Fonts</h2>
+      <p>CSS controls how text looks. Use <code>font-family</code> to choose fonts, <code>font-size</code> to resize text, and <code>font-weight</code> to make text bold.</p>
+      <div class="example-box">
+        <p style="font-family: 'Georgia', serif; font-size: 1.2rem; font-weight: 400;">This paragraph uses a serif font.</p>
+        <p style="font-family: 'Segoe UI', Tahoma, Geneva, sans-serif; font-size: 1rem; font-weight: 700;">This paragraph uses a sans-serif font and bold weight.</p>
+      </div>
+      <pre><code>p { font-family: 'Segoe UI', sans-serif; font-size: 16px; font-weight: 400; }</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Links</h2>
+      <p>Links are created with <code>&lt;a&gt;</code>. CSS can change their color, remove underlines, and style hover state.</p>
+      <div class="example-box">
+        <a href="#" class="link-example"><i class="fa-solid fa-link"></i> Normal link</a>
+        <a href="#" class="link-example"><i class="fa-solid fa-arrow-right"></i> Another link</a>
+      </div>
+      <pre><code>a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Tables</h2>
+      <p>Tables show data in rows and columns. Use <code>border-collapse</code>, <code>padding</code>, and <code>text-align</code> to make a table readable.</p>
+      <table class="example-table">
+        <tr>
+          <th>Item</th>
+          <th>Description</th>
+          <th>Price</th>
+        </tr>
+        <tr>
+          <td>Notebook</td>
+          <td>Clean and simple notes</td>
+          <td>₹100</td>
+        </tr>
+        <tr>
+          <td>Pen</td>
+          <td>Blue ink ballpoint</td>
+          <td>₹20</td>
+        </tr>
+      </table>
+      <pre><code>table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #d1d5db; padding: 0.75rem; }</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Lists</h2>
+      <p>Use unordered lists (<code>&lt;ul&gt;</code>) for bullets and ordered lists (<code>&lt;ol&gt;</code>) for numbered steps.</p>
+      <div class="example-box">
+        <ul>
+          <li><i class="fa-solid fa-check"></i> HTML basics</li>
+          <li><i class="fa-solid fa-paintbrush"></i> CSS styling</li>
+          <li><i class="fa-solid fa-code"></i> JavaScript interaction</li>
+        </ul>
+        <ol>
+          <li><i class="fa-regular fa-pen-to-square"></i> Open your editor</li>
+          <li><i class="fa-solid fa-file-circle-plus"></i> Create a new file</li>
+          <li><i class="fa-solid fa-eye"></i> Save and preview in browser</li>
+        </ol>
+      </div>
+      <pre><code>ul { list-style-type: disc; padding-left: 1.25rem; }
+ol { list-style-type: decimal; }</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Max-width</h2>
+      <p>The <code>max-width</code> property limits how wide an element becomes. This keeps text easy to read on large screens.</p>
+      <div class="example-box" style="max-width: 30rem; margin-inline: auto; background: #f8fafc;">
+        <p>This box uses <code>max-width</code> so it stays narrow and readable even on wide screens.</p>
+      </div>
+      <pre><code>.container { max-width: 600px; margin: 0 auto; }</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Position and Offset</h2>
+      <p>Position determines where an element appears. Use <code>relative</code> for normal flow, <code>absolute</code> for precise placement, and offset with <code>top</code>, <code>right</code>, <code>bottom</code>, and <code>left</code>.</p>
+      <div class="position-demo">
+        <p>This container is <code>position: relative</code>.</p>
+        <div class="position-box">Absolute box</div>
+      </div>
+      <pre><code>.box-container { position: relative; }
+.box-child { position: absolute; top: 1rem; right: 1rem; }</code></pre>
+      <p><strong>Quick guide:</strong></p>
+      <ul>
+        <li><strong>static</strong>: default, normal flow.</li>
+        <li><strong>relative</strong>: stays in flow but can move with offsets.</li>
+        <li><strong>absolute</strong>: removed from flow, placed inside the nearest positioned ancestor.</li>
+        <li><strong>fixed</strong>: stays in the same place even when scrolling.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Open this page in your browser for easy learning and try changing the CSS values yourself.</p>
+  </footer>
+</body>
+</html>

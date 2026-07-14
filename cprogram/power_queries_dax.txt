@@ -1,0 +1,24 @@
+EVALUATE
+ADDCOLUMNS(
+    Orders,
+    "Profit Status",
+    IF(
+        Orders[Profit] > 0,
+        "Profit",
+        "Loss"
+    )
+)
+Sales by Category Query
+EVALUATE
+SUMMARIZE(
+    Orders,
+    Orders[Category],
+    "Total Sales", SUM(Orders[Sales])
+)
+Sales by Region Query
+EVALUATE
+SUMMARIZE(
+    Orders,
+    Orders[Region],
+    "Total Sales", SUM(Orders[Sales])
+)

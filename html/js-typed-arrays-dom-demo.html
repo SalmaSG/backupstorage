@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Typed Arrays & DOM Navigation Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    button { margin: 8px 0; padding: 10px 16px; cursor: pointer; }
+    section { margin-bottom: 20px; }
+    pre { background: #f3f3f3; padding: 12px; border-radius: 6px; white-space: pre-wrap; }
+    .box { padding: 12px; border: 1px solid #ccc; border-radius: 8px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>JS Typed Arrays & DOM Navigation Demo</h1>
+  <section>
+    <h2>Typed Arrays</h2>
+    <p>Typed arrays store binary data in fixed-size arrays for numbers and bytes.</p>
+    <button id="typedBtn">Run Typed Array Example</button>
+    <pre id="typedOutput">Click the button to run typed array demo.</pre>
+  </section>
+
+  <section>
+    <h2>DOM Navigation</h2>
+    <p>Use DOM navigation properties to move between elements, text nodes, and siblings.</p>
+    <button id="domBtn">Run DOM Navigation Example</button>
+    <div class="box" id="demoContainer">
+      <p id="firstItem">First item</p>
+      <p id="secondItem">Second item</p>
+      <p id="thirdItem">Third item</p>
+    </div>
+    <pre id="domOutput">Click the button to run DOM navigation demo.</pre>
+  </section>
+
+  <script>
+
+    const typedOutput = document.getElementById('typedOutput');
+    const domOutput = document.getElementById('domOutput');
+
+    function appendText(element, message) {
+      element.textContent += '\n' + message;
+    }
+
+    document.getElementById('typedBtn').addEventListener('click', () => {
+      typedOutput.textContent = 'Typed Array Example:';
+
+      const buffer = new ArrayBuffer(16);
+      appendText(typedOutput, 'Created ArrayBuffer of 16 bytes.');
+
+      const int16View = new Int16Array(buffer);
+      int16View[0] = 100;
+      int16View[1] = 200;
+      int16View[2] = 300;
+      appendText(typedOutput, `Int16Array values: ${Array.from(int16View).join(', ')}`);
+
+      const uint8View = new Uint8Array(buffer);
+      appendText(typedOutput, `Uint8Array view bytes: ${Array.from(uint8View).join(', ')}`);
+
+      const float32View = new Float32Array(buffer);
+      appendText(typedOutput, `Float32Array view values: ${Array.from(float32View).map(v => v.toFixed(2)).join(', ')}`);
+
+      const copy = new Uint16Array(int16View);
+      appendText(typedOutput, `Copied Uint16Array: ${Array.from(copy).join(', ')}`);
+
+      const byteOffset = 2;
+      const sliceView = new Uint8Array(buffer, byteOffset, 4);
+      appendText(typedOutput, `Slice view from offset ${byteOffset}: ${Array.from(sliceView).join(', ')}`);
+    });
+
+    document.getElementById('domBtn').addEventListener('click', () => {
+      domOutput.textContent = 'DOM Navigation Example:';
+
+      const first = document.getElementById('firstItem');
+      const second = first.nextElementSibling;
+      const third = second.nextElementSibling;
+      appendText(domOutput, `first.id = ${first.id}`);
+      appendText(domOutput, `nextElementSibling of first = ${second.id}`);
+      appendText(domOutput, `nextElementSibling of second = ${third.id}`);
+
+      const previous = third.previousElementSibling;
+      appendText(domOutput, `previousElementSibling of third = ${previous.id}`);
+
+      const container = document.getElementById('demoContainer');
+      appendText(domOutput, `container.firstElementChild = ${container.firstElementChild.id}`);
+      appendText(domOutput, `container.lastElementChild = ${container.lastElementChild.id}`);
+
+      appendText(domOutput, `container.children count = ${container.children.length}`);
+      appendText(domOutput, `container.childNodes count = ${container.childNodes.length}`);
+
+      const textNode = first.firstChild;
+      appendText(domOutput, `firstChild nodeType = ${textNode.nodeType} (Text node = 3)`);
+      appendText(domOutput, `nodeValue of firstChild = "${textNode.nodeValue.trim()}"`);
+    });
+  </script>
+</body>
+</html>

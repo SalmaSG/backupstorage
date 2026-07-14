@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Advanced Topics - Interactive Learning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 40px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color1), var(--color2));
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--color1);
+        }
+        
+        .card-number {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 4rem;
+            font-weight: bold;
+            opacity: 0.1;
+            color: var(--color1);
+        }
+        
+        .code-block {
+            background: #0d1117;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+        
+        .code-block code {
+            color: #e6edf3;
+        }
+        
+        .keyword { color: #ff7b72; }
+        .function { color: #d2a8ff; }
+        .string { color: #a5d6ff; }
+        .number { color: #79c0ff; }
+        .comment { color: #8b949e; }
+        .property { color: #7ee787; }
+        
+        .output-box {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(0, 255, 136, 0.1));
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 3px solid #00d9ff;
+        }
+        
+        .output-box h4 {
+            color: #00d9ff;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .output-result {
+            font-family: 'Consolas', monospace;
+            color: #00ff88;
+            font-size: 0.9rem;
+        }
+        
+        .interactive-btn {
+            background: linear-gradient(135deg, var(--color1), var(--color2));
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .interactive-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.4);
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .feature-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color1);
+        }
+        
+        /* Topic-specific colors */
+        .objects { --color1: #ff6b6b; --color2: #feca57; }
+        .classes { --color1: #48dbfb; --color2: #0abde3; }
+        .async { --color1: #1dd1a1; --color2: #10ac84; }
+        .modules { --color1: #ff9ff3; --color2: #f368e0; }
+        
+        .emoji {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 JavaScript Advanced Topics</h1>
+    <p class="subtitle">Interactive Learning for Modern Web Development</p>
+    
+    <div class="container">
+        <!-- JavaScript Objects - Advanced -->
+        <div class="card objects">
+            <span class="card-number">01</span>
+            <span class="emoji">📦</span>
+            <h2>JavaScript Objects - Advanced</h2>
+            <div>
+                <span class="badge">Object Destructuring</span>
+                <span class="badge">Computed Properties</span>
+                <span class="badge">Object Methods</span>
+            </div>
+            
+            <div class="code-block">
+                <code><span class="keyword">const</span> user = {</code><br>
+                <code>  <span class="property">name</span>: <span class="string">'Alex'</span>,</code><br>
+                <code>  <span class="property">age</span>: <span class="number">25</span>,</code><br>
+                <code>  <span class="property">skills</span>: [<span class="string">'JS'</span>, <span class="string">'React'</span>]</code><br>
+                <code>};</code><br><br>
+                <code><span class="comment">// Destructuring</span></code><br>
+                <code><span class="keyword">const</span> { name, age } = user;</code><br>
+                <code><span class="comment">// Spread operator</span></code><br>
+                <code><span class="keyword">const</span> updated = { ...user, city: <span class="string">'NYC'</span> };</code>
+            </div>
+            
+            <div class="output-box">
+                <h4>📺 Live Output:</h4>
+                <div class="output-result" id="objects-output"></div>
+            </div>
+            
+            <button class="interactive-btn" onclick="runObjectsDemo()">▶ Run Demo</button>
+        </div>
+        
+        <!-- JavaScript Classes -->
+        <div class="card classes">
+            <span class="card-number">02</span>
+            <span class="emoji">🏗️</span>
+            <h2>JavaScript Classes</h2>
+            <div>
+                <span class="badge">ES6 Classes</span>
+                <span class="badge">Inheritance</span>
+                <span class="badge">Static Methods</span>
+            </div>
+            
+            <div class="code-block">
+                <code><span class="keyword">class</span> Animal {</code><br>
+                <code>  <span class="keyword">constructor</span>(name) {</code><br>
+                <code>    <span class="keyword">this</span>.name = name;</code><br>
+                <code>  }</code><br>
+                <code>  speak() {</code><br>
+                <code>    <span class="keyword">return</span> <span class="string">`${this.name} makes a sound`</span>;</code><br>
+                <code>  }</code><br>
+                <code>}</code><br><br>
+                <code><span class="keyword">class</span> Dog <span class="keyword">extends</span> Animal {</code><br>
+                <code>  speak() {</code><br>
+                <code>    <span class="keyword">return</span> <span class="string">`${this.name} barks!`</span>;</code><br>
+                <code>  }</code><br>
+                <code>}</code>
+            </div>
+            
+            <div class="output-box">
+                <h4>📺 Live Output:</h4>
+                <div class="output-result" id="classes-output"></div>
+            </div>
+            
+            <button class="interactive-btn" onclick="runClassesDemo()">▶ Run Demo</button>
+        </div>
+        
+        <!-- Asynchronous JavaScript -->
+        <div class="card async">
+            <span class="card-number">03</span>
+            <span class="emoji">⚡</span>
+            <h2>Asynchronous JavaScript</h2>
+            <div>
+                <span class="badge">Promises</span>
+                <span class="badge">Async/Await</span>
+                <span class="badge">Callbacks</span>
+            </div>
+            
+            <div class="code-block">
+                <code><span class="comment">// Promise</span></code><br>
+                <code><span class="keyword">const</span> fetchData = <span class="keyword">new</span> Promise((resolve) => {</code><br>
+                <code>  setTimeout(() => resolve(<span class="string">'Data loaded!'</span>), <span class="number">1000</span>);</code><br>
+                <code>});</code><br><br>
+                <code><span class="comment">// Async/Await</span></code><br>
+                <code><span class="keyword">async function</span> getData() {</code><br>
+                <code>  <span class="keyword">const</span> result = <span class="keyword">await</span> fetchData;</code><br>
+                <code>  <span class="keyword">return</span> result;</code><br>
+                <code>}</code>
+            </div>
+            
+            <div class="output-box">
+                <h4>📺 Live Output:</h4>
+                <div class="output-result" id="async-output"></div>
+            </div>
+            
+            <button class="interactive-btn" onclick="runAsyncDemo()">▶ Run Demo</button>
+        </div>
+        
+        <!-- JavaScript Modules -->
+        <div class="card modules">
+            <span class="card-number">04</span>
+            <span class="emoji">🧩</span>
+            <h2>JavaScript Modules</h2>
+            <div>
+                <span class="badge">ES6 Modules</span>
+                <span class="badge">Export/Import</span>
+                <span class="badge">Named Exports</span>
+            </div>
+            
+            <div class="code-block">
+                <code><span class="comment">// mathUtils.js (module)</span></code><br>
+                <code><span class="keyword">export const</span> add = (a, b) => a + b;</code><br>
+                <code><span class="keyword">export const</span> multiply = (a, b) => a * b;</code><br>
+                <code><span class="keyword">export default</span> { add, multiply };</code><br><br>
+                <code><span class="comment">// main.js (import)</span></code><br>
+                <code><span class="keyword">import</span> { add, multiply } <span class="keyword">from</span> <span class="string">'./mathUtils'</span>;</code><br>
+                <code><span class="keyword">import</span> utils <span class="keyword">from</span> <span class="string">'./mathUtils'</span>;</code>
+            </div>
+            
+            <div class="output-box">
+                <h4>📺 Live Output:</h4>
+                <div class="output-result" id="modules-output"></div>
+            </div>
+            
+            <button class="interactive-btn" onclick="runModulesDemo()">▶ Run Demo</button>
+        </div>
+    </div>
+    
+    <script>
+        // 1. Objects Demo
+        function runObjectsDemo() {
+            const user = {
+                name: 'Alex',
+                age: 25,
+                skills: ['JavaScript', 'React', 'Node.js'],
+                address: { city: 'NYC', country: 'USA' }
+            };
+            
+            // Destructuring
+            const { name, age } = user;
+            const { city } = user.address;
+            
+            // Spread operator
+            const updatedUser = { ...user, role: 'Developer' };
+            
+            // Object methods
+            const keys = Object.keys(user);
+            const values = Object.values(user);
+            
+            // Computed property
+            const dynamicKey = 'newField';
+            const withComputed = { ...user, [dynamicKey]: 'Dynamic Value' };
+            
+            const output = `
+✓ Destructured: name = ${name}, age = ${age}
+✓ City from nested: ${city}
+✓ Spread operator added role: ${updatedUser.role}
+✓ Object keys: [${keys.join(', ')}]
+✓ Computed property: newField = ${withComputed.newField}
+            `;
+            
+            document.getElementById('objects-output').textContent = output;
+        }
+        
+        // 2. Classes Demo
+        function runClassesDemo() {
+            class Animal {
+                constructor(name) {
+                    this.name = name;
+                }
+                speak() {
+                    return `${this.name} makes a sound`;
+                }
+            }
+            
+            class Dog extends Animal {
+                speak() {
+                    return `${this.name} barks! Woof! 🐕`;
+                }
+            }
+            
+            class Cat extends Animal {
+                speak() {
+                    return `${this.name} meows! Meow! 🐱`;
+                }
+            }
+            
+            const dog = new Dog('Buddy');
+            const cat = new Cat('Whiskers');
+            const animal = new Animal('Generic Animal');
+            
+            const output = `
+✓ Animal: ${animal.speak()}
+✓ Dog: ${dog.speak()}
+✓ Cat: ${cat.speak()}
+✓ instanceof Dog: ${dog instanceof Dog}
+✓ instanceof Animal: ${dog instanceof Animal}
+            `;
+            
+            document.getElementById('classes-output').textContent = output;
+        }
+        
+        // 3. Async Demo
+        function runAsyncDemo() {
+            // Simulate async operations
+            const fakeAPI = (data, delay) => {
+                return new Promise(resolve => {
+                    setTimeout(() => resolve(data), delay);
+                });
+            };
+            
+            // Using Promise.then
+            fakeAPI('User Data', 500).then(result => {
+                document.getElementById('async-output').textContent = `
+⏳ Loading...
+✓ Promise resolved: ${result}
+                `;
+            });
+            
+            // Async/Await function
+            async function fetchUserData() {
+                const start = Date.now();
+                const data = await fakeAPI('🎉 Async/Await completed!', 800);
+                const time = Date.now() - start;
+                return `${data} (took ${time}ms)`;
+            }
+            
+            fetchUserData().then(result => {
+                document.getElementById('async-output').textContent += `
+✓ Async function result: ${result}
+✓ Event loop handled asynchronously!
+                `;
+            });
+        }
+        
+        // 4. Modules Demo (simulated)
+        function runModulesDemo() {
+            // Simulating module pattern
+            const MathUtils = (function() {
+                // Private variables
+                let _cache = {};
+                
+                // Export functions
+                return {
+                    add: (a, b) => a + b,
+                    subtract: (a, b) => a - b,
+                    multiply: (a, b) => a * b,
+                    divide: (a, b) => b !== 0 ? a / b : 'Error: Division by zero',
+                    power: (base, exp) => Math.pow(base, exp)
+                };
+            })();
+            
+            // Named exports simulation
+            const { add, multiply, divide } = MathUtils;
+            
+            // Default export simulation
+            const defaultExport = MathUtils;
+            
+            const output = `
+📦 Module: MathUtils
+✓ add(5, 3) = ${add(5, 3)}
+✓ multiply(4, 7) = ${multiply(4, 7)}
+✓ divide(20, 4) = ${divide(20, 4)}
+✓ divide(10, 0) = ${divide(10, 0)}
+✓ Imported functions work correctly!
+            `;
+            
+            document.getElementById('modules-output').textContent = output;
+        }
+        
+        // Run all demos on load
+        window.onload = function() {
+            runObjectsDemo();
+            setTimeout(runClassesDemo, 100);
+            setTimeout(runAsyncDemo, 200);
+            setTimeout(runModulesDemo, 300);
+        };
+    </script>
+</body>
+</html>

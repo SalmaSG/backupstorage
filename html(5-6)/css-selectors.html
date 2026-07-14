@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Selectors</title>
+  <link rel="stylesheet" href="css/introduction.css" />
+</head>
+<body>
+  <header class="page-header">
+    <h1>CSS Selectors</h1>
+    <p class="subtitle">Learn the main selector types used to target HTML elements in CSS.</p>
+  </header>
+
+  <main class="content">
+    <section class="card">
+      <h2>1. Type Selectors</h2>
+      <p>
+        A type selector targets HTML elements by their tag name. It applies the same styles to every element of that type.
+      </p>
+      <pre><code>p { color: #111; }</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>2. Class Selectors</h2>
+      <p>
+        A class selector uses a period (<code>.</code>) followed by the class name. It lets you style multiple elements that share the same class.
+      </p>
+      <pre><code>.button { background: #2563eb; color: white; }</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>3. ID Selectors</h2>
+      <p>
+        An ID selector uses a hash symbol (<code>#</code>) followed by an element's unique id. IDs should be unique per page and are good for one-off styles.
+      </p>
+      <pre><code>#main-title { font-size: 2.5rem; }</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>4. Attribute Selectors</h2>
+      <p>
+        Attribute selectors target elements based on the presence or value of an attribute. They are useful for styling links, form inputs, and custom data attributes.
+      </p>
+      <pre><code>a[href] { text-decoration: none; }
+input[type="text"] { width: 100%; }</code></pre>
+      <p>
+        More details: <a href="https://www.w3schools.com/css/css_attribute_selectors.asp" target="_blank">Attribute selectors</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>5. Combinator Selectors</h2>
+      <p>
+        Combinators combine selectors to target elements based on their relationship in the document tree.
+      </p>
+      <ul>
+        <li><strong>Descendant</strong>: space between selectors. Matches any nested descendant.</li>
+        <li><strong>Child</strong>: <code>&gt;</code>. Matches only direct children.</li>
+        <li><strong>Adjacent sibling</strong>: <code>+</code>. Matches the next sibling.</li>
+        <li><strong>General sibling</strong>: <code>~</code>. Matches later siblings.
+        </li>
+      </ul>
+      <pre><code>article p { margin-bottom: 1rem; }
+ul > li { list-style-type: disc; }
+h2 + p { margin-top: 0; }
+label ~ input { margin-left: 0.5rem; }</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>6. Pseudo-class Selectors</h2>
+      <p>
+        Pseudo-classes style elements based on their state or location, such as hover, focus, or position in a list.
+      </p>
+      <pre><code>a:hover { color: #1d4ed8; }
+input:focus { outline: 2px solid #2563eb; }
+li:first-child { font-weight: bold; }</code></pre>
+      <p>
+        Learn more: <a href="https://www.w3schools.com/css/css_pseudo_classes.asp" target="_blank">Pseudo-class selectors</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Pseudo-element Selectors</h2>
+      <p>
+        Pseudo-elements target and style parts of an element, like the first line, first letter, or generated content before/after.
+      </p>
+      <pre><code>p::first-line { font-weight: bold; }
+a::after { content: " →"; }</code></pre>
+      <p>
+        More details: <a href="https://www.w3schools.com/css/css_pseudo_elements.asp" target="_blank">Pseudo-element selectors</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Open this file in the browser to review CSS selector types and examples.</p>
+  </footer>
+</body>
+</html>

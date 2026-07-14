@@ -1,0 +1,11 @@
+﻿Booking_ID,Guest_Name,Room_Type,Check_In,Check_Out,No_Of_Days,Room_Rent,Food_Charges,Total_Amount,Payment_Status
+B001,Ayesha Khan,Deluxe,01-07-2026,03-07-2026,2,2500,800,5800,Paid
+B002,Rahul Patil,Standard,02-07-2026,05-07-2026,3,1800,1200,6600,Paid
+B003,Sana Sheikh,Suite,03-07-2026,06-07-2026,3,5000,2500,17500,Pending
+B004,Arjun Kumar,Deluxe,04-07-2026,06-07-2026,2,2500,600,5600,Paid
+B005,Meera Joshi,Standard,05-07-2026,07-07-2026,2,1800,500,4100,Pending
+B006,Faisal Ahmed,Suite,06-07-2026,10-07-2026,4,5000,3000,23000,Paid
+B007,Priya Sharma,Deluxe,07-07-2026,09-07-2026,2,2500,900,5900,Paid
+B008,Imran Ali,Standard,08-07-2026,11-07-2026,3,1800,1000,6400,Pending
+B009,Kavya Reddy,Suite,09-07-2026,12-07-2026,3,5000,1800,16800,Paid
+B010,Rohan Desai,Deluxe,10-07-2026,13-07-2026,3,2500,1500,9000,Paid
